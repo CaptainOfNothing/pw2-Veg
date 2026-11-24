@@ -1,11 +1,40 @@
+/*BASIC THINGS*/
+
 body {
   background-color: #ffcae8;
-  font-family: sans-serif;
   margin: 0;
+  font-family: badcomic;
+  word-wrap: break-word;
+  font-size: clamp(2.5rem, 2.75vw, 3rem);
+  line-height: 1.5;
+  padding: 0px;
 }
 
 p {
 	padding: 10px;
+}
+
+h1 {
+  color: #470028;
+  font-family: badcomic;
+  font-size: clamp(4rem, 4.25vw, 4.5rem);
+  padding: 10px;
+}
+
+h2 {
+  color: #000000;
+  font-family: badcomic;
+  font-size: clamp(3.5rem, 3.75vw, 4rem);
+  padding: 10px;
+}
+
+footer {
+	color: black;
+	font-family: badcomic;
+	background: #FF5CB8;
+	text-align: center;
+	padding: 1px;
+	font-size: clamp(2rem, 2.125vw, 2.25rem);
 }
 
 @font-face{
@@ -13,11 +42,13 @@ p {
 	src: url(../fonts/ShantellSans.ttf);
 }
 
-img {
-  max-width: 50%;
-  height: auto;
-  padding: 10px;
+ul {
+	color: #FF5CB8;
 }
+
+/*END OF BASIC THINGS*/
+
+/*MENU*/
 
 .menu {
 	display: flex;
@@ -26,10 +57,32 @@ img {
 	align-items: center;
 	align-content: center;
 	font-size: clamp(2.5rem, 2.75vw, 3rem);
-	background: #200012;
-	height: 250px;
+	background: #000000;
+	height: 150px;
 	padding: 1px;
 }
+
+.button {
+	border: 3px solid #66003a;
+	background: #66003a;
+	padding: 5px;
+	border-radius: 8px;
+  font-size: 30px;
+}
+
+a:link {
+  color: white;
+}
+
+a:visited {
+  color: #FF5CB8;
+}
+
+a:hover {
+  color: #ff90cf;
+}
+
+/*END OF MENU*/
 
 /*PHOTO GALLERY*/
 
@@ -41,7 +94,7 @@ img {
 
 .gallery-item {
   margin: 5px;padding: 10px;
-  border: 1px solid #ccc;
+  border: 1px solid #a5a5a5;
   border-radius: 8px;
   width: calc(25% - 20px);
 }
@@ -60,7 +113,7 @@ img {
 .gallery-item div.desc {
   padding: 5px;
   text-align: center;
-  font-size: 10px;
+  font-size: 20px;
 }
 
 @media only screen and (max-width: 768px) {
@@ -77,35 +130,7 @@ img {
 
 /*END OF GALLERY CODE*/
 
-.button {
-	border: 3px solid #66003a;
-	background: #66003a;
-	padding: 10px;
-	border-radius: 8px;
-}
-
-h1 {
-  color: #000000;
-  font-family: badcomic;
-  font-size: clamp(4rem, 4.25vw, 4.5rem);
-  padding: 10px;
-}
-
-h2 {
-  color: #000000;
-  font-family: badcomic;
-  font-size: clamp(3.5rem, 3.75vw, 4rem);
-  padding: 10px;
-}
-
-body {
-  color: #000000;
-  font-family: badcomic;
-  word-wrap: break-word;
-  font-size: clamp(2.5rem, 2.75vw, 3rem);
-  line-height: 1.5;
-  padding: 0px;
-}
+/*TABLE CODE*/
 
 table, th {
 	width: 50%;
@@ -125,9 +150,9 @@ thead {
 	background: #470028;
 }
 
-ul {
-	color: #FF5CB8;
-}
+/*END OF TABLE CODE*/
+
+/*RESPONSIVE CODE*/
 
 @media screen and (max-width: 768px) {
   h1 {
@@ -151,64 +176,7 @@ ul {
   }
 }
 
-figcaption {
-  font-size: clamp(2rem, 2.5vw, 3rem);
-}
-
-footer {
-	color: black;
-	font-family: badcomic;
-	background: #FF5CB8;
-	text-align: center;
-	padding: 1px;
-	font-size: clamp(2rem, 2.125vw, 2.25rem);
-}
-
-.form-container{
-	color: #FF5CB8;
-	font-size: clamp(3rem, 3.25vw, 3.5rem);
-	padding: 10px;
-	border: 3px solid #66003a;
-}
-
-input[type=text], select, textarea {
-	color: #A3005C;
-	font-family: badcomic;
-	font-size: clamp(2rem, 2.125vw, 2.25rem);
-}
-
-input::placeholder {
-	color: #A3005C;
-	border: #FF5CB8;
-}
-
-input[type=submit] {
-	color: white;
-	border: #FF5CB8;
-	background: #A3005C;
-	font-family: badcomic;
-	font-size: clamp(2rem, 2.125vw, 2.25rem);
-	border-radius: 8px;
-}
-
-input[type=submit]:hover {
-	color: #A3005C;
-	border: #A3005C;
-	background: #470028;
-	border-radius: 8px;
-}
-
-a:link {
-  color: white;
-}
-
-a:visited {
-  color: #FF5CB8;
-}
-
-a:hover {
-  color: #ff90cf;
-}
+/*END OF RESPONSIVE CODE*/
 
 /*LOGIN CODE from w3schools*/
 
@@ -217,13 +185,13 @@ body {font-family: badcomic;}
 
 /* Button used to open the contact form - fixed at the bottom of the page */
 .open-button-login {
-	border: 3px solid #66003a;
-	background: #66003a;
+	border: 0px solid;
+	background: #ff37a8;
 	padding: 10px;
-	border-radius: 8px;
+	border-radius: 50px;
 	font-family: badcomic;
-	font-size: 45px;
-	color:#FF5CB8;
+	font-size: 35px;
+	color:#ffffff;
 }
 
 /* The popup form - hidden by default */

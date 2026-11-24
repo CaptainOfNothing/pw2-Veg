@@ -4,7 +4,7 @@
         <head>
         <meta charset="UTF-8">
         <title>Home Page</title>
-        <link rel="stylesheet" href="public/stylesheets/style.css">
+	    <link rel="stylesheet" href="/public/stylesheets/style.css">
         <meta name="description" content="Homepage of OST Catalogue">
         <meta name="author" content="VT">
     </head>
@@ -12,10 +12,35 @@
     <body>
         <nav>
             <div class="menu">
-                <div class="button"><a href="index.html">Homepage</a></div>
+                <div class="button"><a href="/index.html">Homepage</a></div>
                 <div class="button">Catalogue</div>
-                <div class="button"><a href="about.html">About</a></div>
-                <div class="button"><a href="admin.html">Admin</a></div>
+                <div class="button"><a href="/public/pages/about.html">About</a></div>
+                <div class="button"><a href="/private/pages/admin.html">Admin</a></div>
+                <button class="open-button-login" onclick="openForm()">Log in</button>
+				<div class="form-popup-login" id="myForm">
+				<form action="/action_page.php" class="form-container-login">
+					<h1>Login</h1>
+
+					<label for="user"><b>Username</b></label>
+					<input type="text" placeholder="Enter Username" name="user" required>
+
+					<label for="psw"><b>Password</b></label>
+					<input type="password" placeholder="Enter Password" name="psw" required>
+
+					<button type="login" class="btn">Login</button>
+					<button type="button" class="btn cancel" onclick="closeForm()">Close</button>
+				</form>
+				</div>
+
+				<script>
+				function openForm() {
+				document.getElementById("myForm").style.display = "block";
+				}
+
+				function closeForm() {
+				document.getElementById("myForm").style.display = "none";
+				}
+				</script>
             </div>
             </div>
         </nav>
