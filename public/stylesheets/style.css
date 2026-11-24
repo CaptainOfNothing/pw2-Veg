@@ -1,6 +1,11 @@
 body {
-  background-color: black;
+  background-color: #ffcae8;
   font-family: sans-serif;
+  margin: 0;
+}
+
+p {
+	padding: 10px;
 }
 
 @font-face{
@@ -11,10 +16,7 @@ body {
 img {
   max-width: 50%;
   height: auto;
-}
-
-figure {
-	font-size: clamp(4rem, 4.25vw, 4.5rem);
+  padding: 10px;
 }
 
 .menu {
@@ -24,45 +26,56 @@ figure {
 	align-items: center;
 	align-content: center;
 	font-size: clamp(2.5rem, 2.75vw, 3rem);
-	background: #990057;
+	background: #200012;
 	height: 250px;
 	padding: 1px;
 }
 
-.photo-gallery{
-	display: flex;
-	flex-wrap: wrap;
-	justify-content: left;
-	padding: 5px;
-	width: auto;
+/*PHOTO GALLERY*/
+
+.photo-gallery {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-start;
 }
 
-.gallery-item{
-	padding: 5px;
-	margin: 0px;
-	width: auto;
-}
-
-img {
-	width: 100%;
+.gallery-item {
+  margin: 5px;padding: 10px;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  width: calc(25% - 20px);
 }
 
 .gallery-item:hover{
-	border: 2px solid white;
+	border: 5px solid #FF5CB8;
+	transition: border 0.2s ease-in-out;
+	opacity: 0.8;
 }
 
-.gallery-item img{
-	width: 100%;
-	height: auto;
-	display: block;
+.gallery-item img {
+  width: 100%;
+  height: auto;
 }
 
-figure img{
-	width: 100%;
-	min-width: 300px;
-	max-width: 700px;
-	height: auto;
+.gallery-item div.desc {
+  padding: 5px;
+  text-align: center;
+  font-size: 10px;
 }
+
+@media only screen and (max-width: 768px) {
+  div.gallery-item {
+    width: calc(50% - 20px);
+  }
+}
+
+@media only screen and (max-width: 480px) {
+  div.gallery-item {
+    width: calc(100% - 20px);
+  }
+}
+
+/*END OF GALLERY CODE*/
 
 .button {
 	border: 3px solid #66003a;
@@ -72,24 +85,26 @@ figure img{
 }
 
 h1 {
-  color: #FF5CB8;
+  color: #000000;
   font-family: badcomic;
   font-size: clamp(4rem, 4.25vw, 4.5rem);
+  padding: 10px;
 }
 
 h2 {
-  color: #FF2EA4;
+  color: #000000;
   font-family: badcomic;
   font-size: clamp(3.5rem, 3.75vw, 4rem);
+  padding: 10px;
 }
 
 body {
-  color: #FF0090;
+  color: #000000;
   font-family: badcomic;
   word-wrap: break-word;
   font-size: clamp(2.5rem, 2.75vw, 3rem);
   line-height: 1.5;
-  padding: 10px;
+  padding: 0px;
 }
 
 table, th {
@@ -188,9 +203,94 @@ a:link {
 }
 
 a:visited {
-  color: #FF9900;
+  color: #FF5CB8;
 }
 
 a:hover {
-  color: #FFBE5C;
+  color: #ff90cf;
 }
+
+/*LOGIN CODE from w3schools*/
+
+body {font-family: badcomic;}
+* {box-sizing: border-box;}
+
+/* Button used to open the contact form - fixed at the bottom of the page */
+.open-button-login {
+	border: 3px solid #66003a;
+	background: #66003a;
+	padding: 10px;
+	border-radius: 8px;
+	font-family: badcomic;
+	font-size: 45px;
+	color:#FF5CB8;
+}
+
+/* The popup form - hidden by default */
+.form-popup-login {
+  display: none;
+  position: fixed;
+  bottom: 0;
+  right: 15px;
+  border: 3px solid #000000;
+  z-index: 9;
+}
+
+/* Add styles to the form container */
+.form-container-login {
+  max-width: 300px;
+  padding: 10px;
+  background-color: #ffd1eb;
+}
+
+/* Full-width input fields */
+.form-container-login input[type=text], .form-container-login input[type=password] {
+  width: 100%;
+  padding: 15px;
+  margin: 5px 0 22px 0;
+  border: none;
+  background: #f1f1f1;
+  font-family: badcomic;
+  font-size: 20px;
+}
+
+/* When the inputs get focus, do something */
+.form-container-login input[type=text]:focus, .form-container-login input[type=password]:focus {
+  background-color: #ddd;
+  outline: none;
+  font-family: badcomic;
+  font-size: 20px;
+}
+
+/* Set a style for the submit/login button */
+.form-container-login .btn {
+  background-color: #FF5CB8;
+  color: white;
+  padding: 16px 20px;
+  border: none;
+  cursor: pointer;
+  width: 100%;
+  margin-bottom:10px;
+  opacity: 0.8;
+  font-family: badcomic;
+  font-size: 20px;
+}
+
+/* Add a red background color to the cancel button */
+.form-container-login .cancel {
+  background-color: #000000;
+  font-family: badcomic;
+  font-size: 20px;
+}
+
+/*Hover effect for login button*/
+.open-button-login:hover {
+	color:#ff90cf;
+}
+
+/* Add some hover effects to buttons */
+.form-container-login .btn:hover, .open-button:hover {
+  opacity: 1;
+}
+
+/*END OF LOGIN CODE from w3schools*/
