@@ -35,6 +35,9 @@ footer {
 	text-align: center;
 	padding: 1px;
 	font-size: clamp(2rem, 2.125vw, 2.25rem);
+  margin: 0; 
+  clear: both;
+  margin-top: 2%;
 }
 
 @font-face{
@@ -47,6 +50,51 @@ ul {
 }
 
 /*END OF BASIC THINGS*/
+
+/*REGISTRATION FORM CODE*/
+
+.form-container{
+	color: #FF5CB8;
+	font-size: clamp(3rem, 3.25vw, 3.5rem);
+	padding: 20px;
+	border: 3px solid #66003a;
+  width: auto;
+  max-width: 75%;
+  justify-content: center;
+  align-items: center;
+  margin: 0 auto;
+}
+
+/* Full-width input fields */
+.form-container input[type=text], .form-container input[type=password] {
+  width: 50%;
+  padding: 15px;
+  margin: 5px 0 22px 0;
+  border: none;
+  background: #f1f1f1;
+  font-family: badcomic;
+  font-size: 20px;
+}
+
+.form-container input[type=radio] {
+transform: scale(2);
+  padding: 10px;
+}
+
+.form-container input[type=submit] {
+  background-color: #FF5CB8;
+  border: none;
+  color: white;
+  padding: 16px 32px;
+  cursor: pointer;
+  border-radius: 8px;
+  font-family: badcomic;
+  font-size: 32px;
+  margin: 0;
+  width: 100%;
+}
+
+/*END OF REGISTRATION FORM CODE*/
 
 /*MENU*/
 
@@ -232,7 +280,7 @@ body {font-family: badcomic;}
 
 /* Set a style for the submit/login button */
 .form-container-login .btn {
-  background-color: #FF5CB8;
+  background-color: #000000;
   color: white;
   padding: 16px 20px;
   border: none;
@@ -246,7 +294,7 @@ body {font-family: badcomic;}
 
 /* Add a red background color to the cancel button */
 .form-container-login .cancel {
-  background-color: #000000;
+  background-color: #ff37a8;
   font-family: badcomic;
   font-size: 20px;
 }
