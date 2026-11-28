@@ -37,7 +37,16 @@ footer {
 	font-size: clamp(1rem, 1.125vw, 1.25rem);
   margin: 0; 
   clear: both;
-  margin-top: 2%;
+  margin-top: auto;
+  flex-direction: column;
+  display: flex;
+}
+
+.footer_container {
+    display: flex;
+    min-height: 100vh;
+    flex-direction: column;
+    justify-content: space-between;
 }
 
 @font-face{
@@ -91,6 +100,7 @@ ul {
   justify-content: center;
   align-items: center;
   margin: 0 auto;
+  flex-wrap: wrap;
 }
 
 /* Full-width input fields */
@@ -289,7 +299,7 @@ body {font-family: badcomic;}
 .form-popup-login {
   display: none;
   position: fixed;
-  bottom: 0;
+  top: 0;
   right: 15px;
   border: 3px solid #000000;
   z-index: 9;
@@ -305,7 +315,7 @@ body {font-family: badcomic;}
 /* Full-width input fields */
 .form-container-login input[type=text], .form-container-login input[type=password] {
   width: 100%;
-  padding: 15px;
+  padding: 5px;
   margin: 5px 0 22px 0;
   border: none;
   background: #f1f1f1;
@@ -350,6 +360,16 @@ body {font-family: badcomic;}
 /* Add some hover effects to buttons */
 .form-container-login .btn:hover, .open-button:hover {
   opacity: 1;
+}
+
+.form-container-login h1 {
+  font-size: 30px;
+  text-align: center;
+}
+
+.form-container-login label {
+  font-size: 20px;
+  text-align: center;
 }
 
 /*END OF LOGIN CODE from w3schools*/
