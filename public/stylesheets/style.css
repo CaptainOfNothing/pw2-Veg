@@ -1,11 +1,11 @@
 /*BASIC THINGS*/
 
 body {
-  background-color: #FFE5FA;
+  background-color: #ffffff;
   margin: 0;
   font-family: badcomic;
   word-wrap: break-word;
-  font-size: clamp(2.5rem, 2.75vw, 3rem);
+  font-size: clamp(1.5rem, 1.75vw, 2rem);
   line-height: 1.5;
   padding: 0px;
 }
@@ -15,14 +15,14 @@ p {
 }
 
 h1 {
-  color: #470028;
+  color: #ff0090;
   font-family: badcomic;
   font-size: clamp(4rem, 4.25vw, 4.5rem);
   padding: 10px;
 }
 
 h2 {
-  color: #000000;
+  color: #930053;
   font-family: badcomic;
   font-size: clamp(3.5rem, 3.75vw, 4rem);
   padding: 10px;
@@ -31,10 +31,10 @@ h2 {
 footer {
 	color: black;
 	font-family: badcomic;
-	background: #FF5CB8;
+	background: #ff0090;
 	text-align: center;
 	padding: 1px;
-	font-size: clamp(2rem, 2.125vw, 2.25rem);
+	font-size: clamp(1rem, 1.125vw, 1.25rem);
   margin: 0; 
   clear: both;
   margin-top: 2%;
@@ -49,7 +49,35 @@ ul {
 	color: #FF5CB8;
 }
 
+.wrapper {
+    text-align: center;
+    font-family: badcomic;
+}
+
 /*END OF BASIC THINGS*/
+
+/*LAYOUT*/
+
+.group:after {
+  content: "";
+  display: table;
+  clear: both;
+}
+
+.text {
+  float: left;
+  width: 60%;
+}
+
+.images {
+  float: left;
+  width: 40%;
+  padding: 10px;
+  object-fit: cover;
+  margin-top: 70px;
+}
+
+/*END OF LAYOUT*/
 
 /*REGISTRATION FORM CODE*/
 
@@ -124,6 +152,7 @@ transform: scale(2);
 	padding: 5px;
 	border-radius: 8px;
   font-size: 30px;
+  font-family: badcomic;
 }
 
 a:link {
@@ -148,6 +177,8 @@ div.photo-gallery {
   overflow: auto;
   white-space: nowrap;
   margin-bottom: 20px;
+  border: 5px solid #000000;
+  background-color: #ffffff;
 }
 
 div.gallery-item {
