@@ -58,10 +58,10 @@
                 <p><label for="username">Username: </label>
                 <input type="text" id="username" name="username" placeholder="Enter username here"></p>
                 <p><label for="password">Password: </label>
-                <input type="password" id="password" name="password" placeholder="Enter password here">
+                <input type="password" id="password" name="password" placeholder="Enter password here"></p>
                 <p><label for="reason">What game(s) have you worked on? </label>
                 <input type="text" id="reason" name="reason" placeholder="Enter game(s) here"></p>
-                <p></p><label for="email">Enter your email to receive updates:</label>
+                <p><label for="email">Enter your email to receive updates:</label>
                 <input type="email" id="email" name="email" placeholder="Enter email here"></p>
                 <input type="submit" value="Submit">
             </form>
@@ -75,8 +75,7 @@
 				const username = document.getElementById('username').value;
 				const password = document.getElementById('password').value;
 				const message = document.getElementById('message');
-				const API = 'http://127.0.0.1:3000';
-				const response = await fetch('http://127.0.0.1:3000/api/register', {
+				const response = await fetch('/api/register', {
 					method: 'POST',
 					headers: {'Content-Type': 'application/json'},
 					body: JSON.stringify({username, password})

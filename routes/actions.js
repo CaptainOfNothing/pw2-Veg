@@ -12,22 +12,23 @@ function isAuthenticated(req, res, next) {
 router.post('/register', async (req, res) => {
   const { username, password } = req.body;
   if(!username || !password) {
-        return res.status(400).send('Username and password are required');
+        return res.status(400).json('Username and password are required');
     }
     if(!password || password.length < 8 || password.length > 72) {
-        return res.status(400).send('Password must be at least 8 characters long and no longer than 72 characters');
+        return res.status(400).json('Password must be at least 8 characters long and no longer than 72 characters');
     }
     try{
-      const existUsername = db.prepare('SELECT * FROM users WHERE username = ?').get(username);
+      const existUsername = db.prepare('SELECT UserID FROM User WHERE Username = ?').get(username);
       if(existUsername){
-        return res.status(400).send('Username already exists');
+        return res.status(400).json('Username already exists');
       }
     const hashedPassword = await bcrypt.hash(password, 12);
-    const sql = 'INSERT INTO users (username, password, role) VALUES (?, ?, ?)';
+    const sql = 'INSERT INTO User (Username, Password, Role) VALUES (?, ?, ?)';
     db.prepare(sql).run(username, hashedPassword, 'dev');
-    res.status(201).send('Thank you for registering. An admin will review your account.');
+    res.status(201).json('Thank you for registering. An admin will review your account.');
   } catch (error) {
-    res.status(500).send('Error registering user');
+    console.error(error);
+    res.status(500).json('Error registering user');
   }
 });
 
@@ -38,23 +39,23 @@ router.post('/login', async(req,res) => {
         return res.status(400).json({error: 'Username and password are required'});
      }
 
-     const user = db.prepare('SELECT * FROM users WHERE username = ?').get(username);
+     const user = db.prepare('SELECT * FROM User WHERE Username = ?').get(username);
      const ok = user && await bcrypt.compare(password,user.password);
      if(!ok){
         return res.status(401).json({error: 'Invalid username or password'});
      }
-     if(user.status === 'pending'){
+     if(user.ApprovalStatus === 'pending'){
         return res.status(401).json({error: 'Account is still waiting for approval'});
      }
-     if(user.status === 'rejected'){
+     if(user.ApprovalStatus === 'rejected'){
         return res.status(401).json({error: 'Account has been rejected'});
      }
 
 req.session.regenerate((err) => {
     if (err) return res.status(500).json({ error: "session_error" });
     else {
-        req.session.userId = user.id;
-        req.session.role = user.role;
+        req.session.userId = user.UserID;
+        req.session.role = user.Role;
     }
 
 req.session.save((saveErr) => {
@@ -66,13 +67,12 @@ req.session.save((saveErr) => {
 
 router.get('/profile', isAuthenticated, (req, res) => {
   const user = db
-    .prepare('SELECT id, username, role, created_at FROM users WHERE id = ?')
+    .prepare('SELECT UserID, Username, Role, ApprovalStatus FROM User WHERE UserID = ?')
     .get(req.session.userId);
 
   if (!user) {
     return res.status(401).json({ error: 'Not logged in' });
   }
-
   res.json({ user });
 });
 

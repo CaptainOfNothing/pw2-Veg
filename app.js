@@ -7,10 +7,7 @@ const authRoutes = require('./routes/actions');
 dotenv.config();
 
 const app = express();
-app.use(cors({
-    origin: ['http://127.0.0.1:5502', 'http://localhost:5502'],
-  credentials: true
-}));
+app.set('trust proxy', 1);
 app.use(express.json());
 app.use(session({
   secret: process.env.SESSION_SECRET,
