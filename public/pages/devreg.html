@@ -54,18 +54,38 @@
 
         <div class="form-container">
             <h2>Registration form</h2>
-            <form action="feedback.php">
-                <p><label for="name">Username: </label>
-                <input type="text" id="name" name="name" placeholder="Enter username here"></p>
-                <p><label for="name">Password: </label>
-                <input type="password" id="pass" name="pass" placeholder="Enter password here">
+            <form id="registerForm">
+                <p><label for="username">Username: </label>
+                <input type="text" id="username" name="username" placeholder="Enter username here"></p>
+                <p><label for="password">Password: </label>
+                <input type="password" id="password" name="password" placeholder="Enter password here">
                 <p><label for="reason">What game(s) have you worked on? </label>
                 <input type="text" id="reason" name="reason" placeholder="Enter game(s) here"></p>
                 <p></p><label for="email">Enter your email to receive updates:</label>
                 <input type="email" id="email" name="email" placeholder="Enter email here"></p>
                 <input type="submit" value="Submit">
             </form>
+			<p id="message"></p>
         </div>
+		<script>
+			document.getElementById('registerForm').addEventListener('submit', async (e) => {
+				console.log('Form submitted');
+				e.preventDefault();
+
+				const username = document.getElementById('username').value;
+				const password = document.getElementById('password').value;
+				const message = document.getElementById('message');
+				const API = 'http://127.0.0.1:3000';
+				const response = await fetch('http://127.0.0.1:3000/api/register', {
+					method: 'POST',
+					headers: {'Content-Type': 'application/json'},
+					body: JSON.stringify({username, password})
+				});
+
+				const data = await response.json();
+				message.textContent = response.ok ? data.message : data.error;
+		});
+		</script>
         <div class="footer_container">
 		<footer>
 			<p>Copyright VEG 2026</p>
