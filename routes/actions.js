@@ -1,0 +1,89 @@
+const express = require('express');
+const router = express.Router();
+const bcrypt = require('bcrypt');
+const db = require('../database/db');
+
+function isAuthenticated(req, res, next) {
+  if (req.session.userId)
+    return next();
+    res.status(401).json({ error: 'Not logged in' });
+  }
+
+router.post('/register', async (req, res) => {
+  const { username, password } = req.body;
+  if(!username || !password) {
+        return res.status(400).send('Username and password are required');
+    }
+    if(!password || password.length < 8 || password.length > 72) {
+        return res.status(400).send('Password must be at least 8 characters long and no longer than 72 characters');
+    }
+    try{
+      const existUsername = db.prepare('SELECT * FROM users WHERE username = ?').get(username);
+      if(existUsername){
+        return res.status(400).send('Username already exists');
+      }
+    const hashedPassword = await bcrypt.hash(password, 12);
+    const sql = 'INSERT INTO users (username, password, role) VALUES (?, ?, ?)';
+    db.prepare(sql).run(username, hashedPassword, 'dev');
+    res.status(201).send('Thank you for registering. An admin will review your account.');
+  } catch (error) {
+    res.status(500).send('Error registering user');
+  }
+});
+
+router.post('/login', async(req,res) => {
+     const {username, password}=req.body;
+     
+     if(!username || !password){
+        return res.status(400).json({error: 'Username and password are required'});
+     }
+
+     const user = db.prepare('SELECT * FROM users WHERE username = ?').get(username);
+     const ok = user && await bcrypt.compare(password,user.password);
+     if(!ok){
+        return res.status(401).json({error: 'Invalid username or password'});
+     }
+     if(user.status === 'pending'){
+        return res.status(401).json({error: 'Account is still waiting for approval'});
+     }
+     if(user.status === 'rejected'){
+        return res.status(401).json({error: 'Account has been rejected'});
+     }
+
+req.session.regenerate((err) => {
+    if (err) return res.status(500).json({ error: "session_error" });
+    else {
+        req.session.userId = user.id;
+        req.session.role = user.role;
+    }
+
+req.session.save((saveErr) => {
+      if (saveErr) return res.status(500).json({ error: "session_error" });
+      res.json({ ok: true });
+    });
+  });
+  });
+
+router.get('/profile', isAuthenticated, (req, res) => {
+  const user = db
+    .prepare('SELECT id, username, role, created_at FROM users WHERE id = ?')
+    .get(req.session.userId);
+
+  if (!user) {
+    return res.status(401).json({ error: 'Not logged in' });
+  }
+
+  res.json({ user });
+});
+
+router.post('/logout', (req,res) => {
+   req.session.destroy((err) => {
+    if(err){
+        return res.status(500).json({error: 'Could not log out'});
+    }
+    res.clearCookie('connect.sid');
+    res.json({message: 'Logged out'});
+   });
+});
+
+module.exports = router;
