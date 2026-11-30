@@ -1,7 +1,7 @@
 /*BASIC THINGS*/
 
 body {
-  background-color: #ffffff;
+  background-color: #000000;
   margin: 0;
   font-family: badcomic;
   word-wrap: break-word;
@@ -10,28 +10,29 @@ body {
   padding: 0px;
 }
 
-p {
-	padding: 10px;
-}
-
 h1 {
-  color: #ff0090;
+  color: #ffffff;
   font-family: badcomic;
   font-size: clamp(4rem, 4.25vw, 4.5rem);
   padding: 10px;
 }
 
 h2 {
-  color: #930053;
+  color: #ffffff;
   font-family: badcomic;
   font-size: clamp(3.5rem, 3.75vw, 4rem);
   padding: 10px;
 }
 
+
+p {
+	padding: 10px;
+  color: white;
+}
+
 footer {
-	color: black;
 	font-family: badcomic;
-	background: #ff0090;
+	background: #ff5757;
 	text-align: center;
 	padding: 1px;
 	font-size: clamp(1rem, 1.125vw, 1.25rem);
@@ -40,6 +41,7 @@ footer {
   margin-top: auto;
   flex-direction: column;
   display: flex;
+  filter: drop-shadow(10px 0px 40px #ff5757);
 }
 
 .footer_container {
@@ -51,16 +53,28 @@ footer {
 
 @font-face{
 	font-family: badcomic;
-	src: url(../fonts/ShantellSans.ttf);
+	src: url(../fonts/manrope-medium.otf);
 }
 
 ul {
-	color: #FF5CB8;
+	color: #ff0090;
 }
 
 .wrapper {
     text-align: center;
     font-family: badcomic;
+}
+
+a:link {
+  color: white;
+}
+
+a:visited {
+  color: #ff5757;
+}
+
+a:hover {
+  color: #ff3b3b;
 }
 
 /*END OF BASIC THINGS*/
@@ -84,6 +98,10 @@ ul {
   padding: 10px;
   object-fit: cover;
   margin-top: 70px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
 }
 
 /*END OF LAYOUT*/
@@ -91,10 +109,12 @@ ul {
 /*REGISTRATION FORM CODE*/
 
 .form-container{
-	color: #FF5CB8;
+	color: #ffffff;
+  background-color: #111111;
 	font-size: clamp(3rem, 3.25vw, 3.5rem);
 	padding: 20px;
-	border: 3px solid #66003a;
+	border: 3px solid #ff5757;
+  border-radius: 50px;
   width: auto;
   max-width: 75%;
   justify-content: center;
@@ -109,18 +129,27 @@ ul {
   padding: 15px;
   margin: 5px 0 22px 0;
   border: none;
+  border-radius: 5px;
   background: #f1f1f1;
   font-family: badcomic;
   font-size: 20px;
+  transition: 0.3s;
 }
 
-.form-container input[type=radio] {
-transform: scale(2);
-  padding: 10px;
+.form-container input[type=text]:hover, .form-container input[type=password]:hover, .form-container input[type=email]:hover{
+  width: 50%;
+  padding: 15px;
+  margin: 5px 0 22px 0;
+  border: none;
+  border-radius: 5px;
+  background: #d7d7d7;
+  font-family: badcomic;
+  font-size: 20px;
+  transition: 0.3s;
 }
 
 .form-container input[type=submit] {
-  background-color: #FF5CB8;
+  background-color: #ff5757;
   border: none;
   color: white;
   padding: 16px 32px;
@@ -130,6 +159,13 @@ transform: scale(2);
   font-size: 32px;
   margin: 0;
   width: 100%;
+  transition: 0.3s;
+}
+
+.form-container input[type=submit]:hover {
+  background-color: #ffffff;
+  color: rgb(0, 0, 0);
+  transition: 0.3s;
 }
 
 .form-container h2 {
@@ -151,30 +187,25 @@ transform: scale(2);
 	align-items: center;
 	align-content: center;
 	font-size: clamp(2.5rem, 2.75vw, 3rem);
-	background: #000000;
+	background: #ff5757;
 	height: 150px;
 	padding: 1px;
+  filter: drop-shadow(10px 0px 40px #ff5757);
+}
+
+.menu .button a:link, .menu .button a:visited{
+  color: #ffffff;
+  text-decoration: none;
+}
+
+.menu .button a:hover{
+  color: #000000;
 }
 
 .button {
-	border: 3px solid #66003a;
-	background: #66003a;
 	padding: 5px;
-	border-radius: 8px;
   font-size: 30px;
   font-family: badcomic;
-}
-
-a:link {
-  color: white;
-}
-
-a:visited {
-  color: #FF5CB8;
-}
-
-a:hover {
-  color: #ff90cf;
 }
 
 /*END OF MENU*/
@@ -188,18 +219,21 @@ div.photo-gallery {
   white-space: nowrap;
   margin-bottom: 20px;
   border: 5px solid #000000;
-  background-color: #ffffff;
+  background-color: #ff5757;
+  opacity: 0.75;
+  padding: 20px;
+  border-radius: 8px;
 }
 
 div.gallery-item {
   margin: 5px;
-  border: 1px solid #ccc;
+  border: 1px solid #000000;
   width: 180px;
   border-radius: 8px;
 }
 
 div.gallery-item:hover{
-	border: 5px solid #FF5CB8;
+	border: 5px solid;
 	transition: border 0.2s ease-in-out;
 	opacity: 0.8;
 }
@@ -248,7 +282,7 @@ table caption {
 }
 
 thead {
-	background: #470028;
+	background: #000000;
 }
 
 /*END OF TABLE CODE*/
@@ -287,12 +321,13 @@ body {font-family: badcomic;}
 /* Button used to open the contact form - fixed at the bottom of the page */
 .open-button-login {
 	border: 0px solid;
-	background: #ff37a8;
+	background: #000000;
 	padding: 10px;
-	border-radius: 50px;
+	border-radius: 10px;
 	font-family: badcomic;
-	font-size: 35px;
+	font-size: 30px;
 	color:#ffffff;
+  transition: 0.3s;
 }
 
 /* The popup form - hidden by default */
@@ -301,15 +336,17 @@ body {font-family: badcomic;}
   position: fixed;
   top: 0;
   right: 15px;
-  border: 3px solid #000000;
+  border: 5px solid #000000;
   z-index: 9;
+  border-radius: 12px;
 }
 
 /* Add styles to the form container */
 .form-container-login {
   max-width: 300px;
   padding: 10px;
-  background-color: #ffd1eb;
+  background-color: #ff9090;
+  border-radius: 8px;
 }
 
 /* Full-width input fields */
@@ -318,6 +355,7 @@ body {font-family: badcomic;}
   padding: 5px;
   margin: 5px 0 22px 0;
   border: none;
+  border-radius: 5px;
   background: #f1f1f1;
   font-family: badcomic;
   font-size: 20px;
@@ -343,28 +381,36 @@ body {font-family: badcomic;}
   opacity: 0.8;
   font-family: badcomic;
   font-size: 20px;
+  border-radius: 5px;
+  transition: 0.3s;
 }
 
 /* Add a red background color to the cancel button */
 .form-container-login .cancel {
-  background-color: #ff37a8;
+  background-color: #ff3b3b;
   font-family: badcomic;
   font-size: 20px;
+  border-radius: 5px;
+  transition: 0.3s;
 }
 
 /*Hover effect for login button*/
 .open-button-login:hover {
-	color:#ff90cf;
+	color:#000000;
+  background-color: #ffffff;
+  transition: 0.3s;
 }
 
 /* Add some hover effects to buttons */
 .form-container-login .btn:hover, .open-button:hover {
   opacity: 1;
+  transition: 0.3s;
 }
 
 .form-container-login h1 {
   font-size: 30px;
   text-align: center;
+  color: black;
 }
 
 .form-container-login label {

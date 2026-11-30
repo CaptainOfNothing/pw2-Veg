@@ -56,7 +56,7 @@ $subdirectories = false;
 //if any of the databases do not exist as they are referenced by their path, they will be created automatically
 $databases = array(
 	array(
-		'path'=> 'OST_Database.db',
+		'path'=> '/apps/aplikacijos/pw2-Veg/database/OST_Database.db',
 		'name'=> 'OST_Database'
 	)
 );
