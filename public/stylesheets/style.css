@@ -13,21 +13,25 @@ body {
 h1 {
   color: #ffffff;
   font-family: badcomic;
-  font-size: clamp(4rem, 4.25vw, 4.5rem);
+  font-size: clamp(3.5rem, 3.75vw, 4rem);
   padding: 10px;
+  text-align: center;
 }
 
 h2 {
   color: #ffffff;
   font-family: badcomic;
-  font-size: clamp(3.5rem, 3.75vw, 4rem);
+  font-size: clamp(2.5rem, 2vw, 1.5rem);
   padding: 10px;
+  text-align: center;
 }
-
 
 p {
 	padding: 10px;
   color: white;
+  font-size: clamp(1.25rem, 1.125vw, 1rem);
+  margin-left: 50px;
+  margin-right: 50px;
 }
 
 footer {
@@ -77,34 +81,12 @@ a:hover {
   color: #ff3b3b;
 }
 
+img {
+  max-width: 100%;
+  height: auto;
+}
+
 /*END OF BASIC THINGS*/
-
-/*LAYOUT*/
-
-.group:after {
-  content: "";
-  display: table;
-  clear: both;
-}
-
-.text {
-  float: left;
-  width: 60%;
-}
-
-.images {
-  float: left;
-  width: 40%;
-  padding: 10px;
-  object-fit: cover;
-  margin-top: 70px;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  min-height: 100vh;
-}
-
-/*END OF LAYOUT*/
 
 /*REGISTRATION FORM CODE*/
 
@@ -218,23 +200,24 @@ div.photo-gallery {
   overflow: auto;
   white-space: nowrap;
   margin-bottom: 20px;
-  border: 5px solid #000000;
+  margin-left: 50px;
+  margin-right: 50px;
+  border: 10px solid #ffffff;
   background-color: #ff5757;
-  opacity: 0.75;
-  padding: 20px;
+  padding: 5px;
   border-radius: 8px;
 }
 
 div.gallery-item {
   margin: 5px;
   border: 1px solid #000000;
-  width: 180px;
+  width: 380px;
+  flex-shrink: 0;
   border-radius: 8px;
 }
 
 div.gallery-item:hover{
-	border: 5px solid;
-	transition: border 0.2s ease-in-out;
+	transition: border 0.5s ease-in-out;
 	opacity: 0.8;
 }
 
@@ -289,7 +272,7 @@ thead {
 
 /*RESPONSIVE CODE*/
 
-@media screen and (max-width: 768px) {
+@media screen and (max-width: 800px) {
   h1 {
 	font-size: 45px;
   }
@@ -309,6 +292,58 @@ thead {
   form {
 	font-size: 33px;
   }
+}
+
+.twoColumns {
+  display: flex;
+  flex-direction: row;
+  justify-content: center;
+}
+
+.responsive {
+  max-width: 100%;
+  height: auto;
+}
+
+.left {
+  flex: 30%;
+}
+
+.left img {
+  padding: 50px;
+}
+
+.right {
+  flex: 50%;
+  width: 600px;
+  max-width: 100%;
+  margin-left: 28px;
+}
+
+div.text-container{
+  border: 5px solid white;
+  border-radius: 50px;
+  display: inline-block;
+  padding: 20px;
+  margin-left: 50px;
+  margin-right: 50px;
+  transition: 0.3s;
+}
+
+div.text-container:hover{
+  transform: scale(1.1);
+  transition: 0.3s;
+}
+
+@media only screen and (max-width: 800px) {
+  .twoColumns {
+    flex-direction: column;
+    align-items: center;
+  }
+}
+
+.index-cont h1, h2{
+  text-align: center;
 }
 
 /*END OF RESPONSIVE CODE*/

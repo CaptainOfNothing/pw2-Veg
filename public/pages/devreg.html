@@ -3,7 +3,7 @@
 
     <head>
         <meta charset="UTF-8">
-        <title>Home Page</title>
+        <title>Register to become a developer for the site!</title>
         <link rel="stylesheet" href="/public/stylesheets/style.css">
         <meta name="description" content="Homepage of OST Catalogue">
         <meta name="author" content="VT">
@@ -56,13 +56,13 @@
             <h2>Registration form</h2>
             <form id="registerForm">
                 <p><label for="username">Username: </label>
-                <input type="text" id="username" name="username" placeholder="Enter username here"></p>
+                <input type="text" id="username" name="username" placeholder="Enter username here" required></p>
                 <p><label for="password">Password: </label>
-                <input type="password" id="password" name="password" placeholder="Enter password here"></p>
+                <input type="password" id="password" name="password" placeholder="Enter password here" pattern=".{8,}" required title="Password must be at least 8 characters"></p>
                 <p><label for="reason">What game(s) have you worked on? </label>
                 <input type="text" id="reason" name="reason" placeholder="Enter game(s) here"></p>
                 <p><label for="email">Enter your email to receive updates:</label>
-                <input type="email" id="email" name="email" placeholder="Enter email here"></p>
+                <input type="email" id="email" name="email" placeholder="Enter email here" required></p>
                 <input type="submit" value="Submit">
             </form>
 			<p id="message"></p>
