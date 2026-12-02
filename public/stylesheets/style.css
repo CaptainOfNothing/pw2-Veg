@@ -1,7 +1,7 @@
 /*BASIC THINGS*/
 
 body {
-  background-color: #000000;
+  background-color: #000000 !important;
   margin: 0;
   font-family: badcomic;
   word-wrap: break-word;
@@ -13,8 +13,10 @@ body {
 h1 {
   color: #ffffff;
   font-family: badcomic;
-  font-size: clamp(3.5rem, 3.75vw, 4rem);
-  padding: 10px;
+  font-size: clamp(3.5rem, 3.75vw, 4rem) !important;
+  padding: 10px !important;
+  margin-top: 50px !important;
+  margin-bottom: 50px !important;
   text-align: center;
 }
 
@@ -178,10 +180,12 @@ img {
 .menu .button a:link, .menu .button a:visited{
   color: #ffffff;
   text-decoration: none;
+  transition: 0.3s;
 }
 
 .menu .button a:hover{
   color: #000000;
+  transition: 0.3s;
 }
 
 .button {
@@ -250,13 +254,26 @@ div.gallery-item div.desc {
 
 /*TABLE CODE*/
 
+div.tablecontainer {
+  overflow-x: auto;
+  display: flex;
+  justify-content: space-around;
+  overflow: auto;
+  white-space: nowrap;
+  margin-bottom: 20px;
+  margin-left: 50px;
+  margin-right: 50px;
+  border: 2px solid white;
+}
+
 table, th {
+  margin: auto;
 	width: 50%;
-	border: 2px solid white;
+  background-color: #111111;
 	border-spacing: 0px;
-	color: #FF5CB8;
-	padding: 5px;
-	font-size: clamp(2.5rem, 2.75vw, 3rem);
+	color: #ff5757;
+	padding: 20px;
+	font-size: clamp(1.5rem, 1.75vw, 2rem);
 }
 
 table caption {
@@ -265,7 +282,7 @@ table caption {
 }
 
 thead {
-	background: #000000;
+	background: #111111;
 }
 
 /*END OF TABLE CODE*/
