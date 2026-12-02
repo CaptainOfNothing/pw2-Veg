@@ -82,16 +82,16 @@
 						die("Invalid query: " . $connection->error);
 					}
 
-					while($row = $result->fetch_assoc()) {
+					while($row = $sql->fetch_assoc()) {
 						echo "<tr>
-						<td>" . $row["TrackID"] . "</td>
-						<td>" . $row["TrackTitle"] . "</td>
-						<td>" . $row["GameTitle"] . "</td>
-						<td>" . $row["Artist"] . "</td>
-						<td>" . $row["TrackLength"] . "</td>
-						<td>" . $row["ReleaseYear"] . "</td>
-						<td>" . $row["FilePath"] . "</td>
-						<td>" . $row["UploadedBy"] . "</td>
+						<td>" . $row['TrackID'] . "</td>
+						<td>" . $row['TrackTitle'] . "</td>
+						<td>" . $row['GameTitle'] . "</td>
+						<td>" . $row['Artist'] . "</td>
+						<td>" . $row['TrackLength'] . "</td>
+						<td>" . $row['ReleaseYear'] . "</td>
+						<td>" . $row['FilePath'] . "</td>
+						<td>" . $row['UploadedBy'] . "</td>
 						</tr>";
 					}
 
