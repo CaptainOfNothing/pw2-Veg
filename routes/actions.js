@@ -40,23 +40,21 @@ router.post('/login', async(req,res) => {
      }
 
      const user = db.prepare('SELECT * FROM User WHERE Username = ?').get(username);
-     const ok = user && await bcrypt.compare(password,user.password);
+     const ok = user && await bcrypt.compare(password,user.Password);
      if(!ok){
         return res.status(401).json({error: 'Invalid username or password'});
      }
-     if(user.ApprovalStatus === 'pending'){
+     if(user.ApprovalStatus === 'Pending'){
         return res.status(401).json({error: 'Account is still waiting for approval'});
      }
-     if(user.ApprovalStatus === 'rejected'){
+     if(user.ApprovalStatus === 'Rejected'){
         return res.status(401).json({error: 'Account has been rejected'});
      }
 
 req.session.regenerate((err) => {
     if (err) return res.status(500).json({ error: "session_error" });
-    else {
-        req.session.userId = user.UserID;
-        req.session.role = user.Role;
-    }
+    req.session.userId = user.UserID;
+    req.session.role = user.Role;
 
 req.session.save((saveErr) => {
       if (saveErr) return res.status(500).json({ error: "session_error" });

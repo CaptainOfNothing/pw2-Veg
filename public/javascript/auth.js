@@ -1,0 +1,28 @@
+document.addEventListener("DOMContentLoaded", function () {
+    const form = document.getElementById("loginForm");
+
+    const message = document.getElementById("loginmessage");
+    
+    form.addEventListener("submit", async function (e) {
+        e.preventDefault();
+        const username = document.getElementById("loginusername").value;
+        const password = document.getElementById("loginpassword").value;
+
+        try{
+            const response = await fetch("/api/login", {
+                method: "POST",
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ username, password })
+            });
+            const data = await response.json();
+
+            if (response.ok) {
+                window.location.reload();
+            } else if (message) {
+                message.textContent = data.error || "Login failed";
+            }
+        } catch (err) {
+            if (message) message.textContent = 'Could not reach the server';
+        }
+    });
+});

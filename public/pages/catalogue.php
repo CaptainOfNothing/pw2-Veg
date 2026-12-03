@@ -19,16 +19,17 @@
 			<div class="button"><a href="/private/pages/admin.html">Admin</a></div>
 			<button class="open-button-login" onclick="openForm()">Log in</button>
 				<div class="form-popup-login" id="myForm">
-				<form action="/action_page.php" class="form-container-login">
+				<form id="loginForm" class="form-container-login">
 					<h1>Login</h1>
 
-					<label for="user"><b>Username</b></label>
-					<input type="text" placeholder="Enter Username" name="user" required>
+					<label for="username"><b>Username</b></label>
+					<input type="text" id="loginusername" placeholder="Enter Username" name="user" required>
 
-					<label for="psw"><b>Password</b></label>
-					<input type="password" placeholder="Enter Password" name="psw" required>
+					<label for="password"><b>Password</b></label>
+					<input type="password" id="loginpassword" placeholder="Enter Password" name="psw" required>
+					<p id="loginmessage"></p>
 
-					<button type="login" class="btn">Login</button>
+					<button type="submit" class="btn">Login</button>
 					<button type="button" class="btn cancel" onclick="closeForm()">Close</button>
                     <button type="button" class="btn"><a href="/public/pages/devreg.html">Register to become a developer here!</a></button>
 				</form>
@@ -108,5 +109,6 @@
 				<p><a href="#top" style="color:black">Back to top</a></p>
 			</footer>
 		</div>
+		<script src="/public/javascript/auth.js"></script>
     </body>
 </html>

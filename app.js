@@ -1,6 +1,5 @@
 const express = require('express');
 const dotenv = require('dotenv');
-const cors = require('cors');
 const session = require('express-session');
 const authRoutes = require('./routes/actions');
 
