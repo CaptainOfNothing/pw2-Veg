@@ -40,7 +40,10 @@ router.post('/login', async(req,res) => {
      }
 
      const user = db.prepare('SELECT * FROM User WHERE Username = ?').get(username);
-     const ok = user && await bcrypt.compare(password,user.Password);
+     const ok = await bcrypt.compare(password,user.Password);
+     if(!user){
+        return res.status(401).json({error: 'Invalid username or password'});
+     }
      if(!ok){
         return res.status(401).json({error: 'Invalid username or password'});
      }
@@ -51,12 +54,12 @@ router.post('/login', async(req,res) => {
         return res.status(401).json({error: 'Account has been rejected'});
      }
 
-req.session.regenerate((err) => {
+  req.session.regenerate((err) => {
     if (err) return res.status(500).json({ error: "session_error" });
     req.session.userId = user.UserID;
     req.session.role = user.Role;
 
-req.session.save((saveErr) => {
+  req.session.save((saveErr) => {
       if (saveErr) return res.status(500).json({ error: "session_error" });
       res.json({ ok: true });
     });

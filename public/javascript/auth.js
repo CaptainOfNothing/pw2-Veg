@@ -5,6 +5,7 @@ document.addEventListener("DOMContentLoaded", function () {
     
     form.addEventListener("submit", async function (e) {
         e.preventDefault();
+        
         const username = document.getElementById("loginusername").value;
         const password = document.getElementById("loginpassword").value;
 
@@ -25,4 +26,20 @@ document.addEventListener("DOMContentLoaded", function () {
             if (message) message.textContent = 'Could not reach the server';
         }
     });
+
+    const logoutBtn = document.getElementById("Lbtn");
+    if (logoutBtn) {
+        fetch("/api/profile")
+            .then((res) => {
+                if(!res.ok) return;
+
+                logoutBtn.textContent = "Logout";
+                logoutBtn.removeAttribute("onclick");
+                logoutBtn.addEventListener("click", async function () {
+                    await fetch("/api/logout", { method: "POST" });
+                    window.location.reload();
+                });
+            });
+    }
 });
+
