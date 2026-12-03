@@ -1,0 +1,6 @@
+AddType application/x-httpd-php .html
+
+<FilesMatch ".+\.html$">
+        SetHandler "proxy:unix:/run/php/php7.0-fpm-[myhostname].sock|fcgi://localhost"
+</FilesMatch>
+
