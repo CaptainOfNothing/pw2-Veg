@@ -56,7 +56,7 @@
 		} catch(PDOException $e) {
 			die($e);
 		}
-			$sth = $sqlite->prepare('SELECT * FROM Track');
+			$sth = $sqlite->prepare('SELECT * FROM GuestUserTrackView');
 			$sth->execute();
 			$result = $sth->fetchAll();
 		?>
@@ -65,21 +65,19 @@
 			<table>
 				<thead>
 					<tr>
-						<th>TrackID</th>
-						<th>Track Title</th>
-						<th>Game Title</th>
+						<th>Track</th>
+						<th>Game</th>
 						<th>Artist</th>
 						<th>Track Length</th>
 						<th>Release Year</th>
-						<th>File Path</th>
-						<th>Uploaded By</th>
+						<th>Radio</th>
 					</tr>
 				</thead>
 
 				<tbody>
 					<?php
 						foreach($result as $row)
-							print '<tr><td>'.$row['TrackID'].'</td><td>'.$row['TrackTitle'].'</td><td>'.$row['GameTitle'].'</td><td>'.$row['Artist'].'</td><td>'.$row['TrackLength'].'</td><td>'.$row['ReleaseYear'].'</td><td>'.$row['FilePath'].'</td><td>'.$row['UploadedBy'].'</td></tr>';
+							print '<tr><td>'.$row['Track'].'</td><td>'.$row['Game'].'</td><td>'.$row['Artist'].'</td><td>'.$row['Track Length'].'</td><td>'.$row['Release Year'].'</td><td>'.$row['Radio'].'</td></tr>';
 					?>
 				</tbody>
 			</table>

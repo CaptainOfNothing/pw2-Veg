@@ -264,37 +264,26 @@ div.gallery-item div.desc {
 
 div.tablecontainer {
   overflow-x: auto;
-  display: flex;
   justify-content: space-around;
-  overflow: auto;
   white-space: nowrap;
-  margin-bottom: 20px;
   margin-left: 50px;
   margin-right: 50px;
-  border: 2px solid white;
+  border: 2px solid #ffffff;
 }
 
-table, th {
-  margin: auto;
-	width: 50%;
-  background-color: #111111;
-	border-spacing: 0px;
-	color: #ff5757;
-	padding: 20px;
-	font-size: clamp(1.5rem, 1.75vw, 2rem);
-}
-
-td {
+table, th, td {
+  border: 2px solid #ddd;
+  border-collapse: collapse;
+  padding: 20px;
   background-color: #000000;
 }
 
-table caption {
-	font-size: clamp(1.75rem, 2vw, 2.25rem);
-	padding: 3px;
-}
-
-thead {
-	background: #111111;
+table, th {
+	width: 50%;
+	border-spacing: 0px;
+	color: #ff5757;
+	font-size: clamp(1.5rem, 1.75vw, 2rem);
+  background: #111111;
 }
 
 /*END OF TABLE CODE*/
