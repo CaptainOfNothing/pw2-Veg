@@ -48,6 +48,18 @@
 
 		<h1>Here is the list of soundtracks. Enjoy!</h1>
 
+		<?php
+		try {
+			$sqlite = new PDO("('sqlite:' . __DIR__ . '/database/OST_Database.db')");
+			$sqlite->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
+		} catch(PDOException $e) {
+			die($e);
+		}
+			$sth = $sqlite->prepare('SELECT * FROM Tracks');
+			$sth->execute();
+			$result = $sth->fetchAll();
+		?>
+
 		<div class="tablecontainer">
 			<table>
 				<thead>
@@ -65,38 +77,8 @@
 
 				<tbody>
 					<?php
-					$servername = "localhost:3000";
-					$username = "";
-					$password = "admin";
-					$database = "OST_Database";
-
-					$connection = new mysqli($servername, $username, $password, $database);
-
-					if ($connection->connect_error) {
-						die("Connection failed: " . $connection->connect_error);
-					}
-
-					$sql = "SELECT * FROM Track;";
-					$result = $connection->query($sql);
-
-					if (!$result) {
-						die("Invalid query: " . $connection->error);
-					}
-
-					while($row = $sql->fetch_assoc()) {
-						echo "<tr>
-						<td>" . $row['TrackID'] . "</td>
-						<td>" . $row['TrackTitle'] . "</td>
-						<td>" . $row['GameTitle'] . "</td>
-						<td>" . $row['Artist'] . "</td>
-						<td>" . $row['TrackLength'] . "</td>
-						<td>" . $row['ReleaseYear'] . "</td>
-						<td>" . $row['FilePath'] . "</td>
-						<td>" . $row['UploadedBy'] . "</td>
-						</tr>";
-					}
-
-
+						foreach($result as $row)
+							print '<tr><td>'.$row['TrackID'].'</td><td>'.$row['TrackTitle'].'</td><td>'.$row['GameTitle'].'</td><td>'.$row['Artist'].'</td><td>'.$row['TrackLength'].'</td><td>'.$row['ReleaseYear'].'</td><td>'.$row['FilePath'].'</td><td>'.$row['UploadedBy'].'</td></tr>';
 					?>
 				</tbody>
 			</table>
