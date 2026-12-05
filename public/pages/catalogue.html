@@ -49,13 +49,14 @@
 		<h1>Here is the list of soundtracks. Enjoy!</h1>
 
 		<?php
+
 		try {
-			$sqlite = new PDO("('sqlite:' . __DIR__ . '/database/OST_Database.db')");
+			$sqlite = new PDO('sqlite:' . dirname(__DIR__, 2) . '/database/OST_Database.db');
 			$sqlite->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
 		} catch(PDOException $e) {
 			die($e);
 		}
-			$sth = $sqlite->prepare('SELECT * FROM Tracks');
+			$sth = $sqlite->prepare('SELECT * FROM Track');
 			$sth->execute();
 			$result = $sth->fetchAll();
 		?>
