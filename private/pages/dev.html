@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <head>
+        <meta charset="UTF-8">
+        <title>Developer</title>
+        <link rel="stylesheet" href="/public/stylesheets/style.css">
+        <meta name="description" content="Homepage of OST Catalogue">
+        <meta name="author" content="VT">
+    </head>
+
+    <body>
+        <nav>
+            <div class="menu">
+                <div class="button"><a href="/index.html">Homepage</a></div>
+                <div class="button"><a href="/public/pages/catalogue.html">Catalogue</a></div>
+			    <div class="button"><a href="/public/pages/about.html">About</a></div>
+                <div class="button"><a href="/api/dashboard" id="Link" style="display:none">Dashboard</a></div>
+                <button class="open-button-login" id="Lbtn" onclick="openForm()">Log in</button>
+				<div class="form-popup-login" id="myForm">
+				<form id="loginForm" class="form-container-login">
+					<h3>Login</h3>
+
+					<label for="username"><b>Username</b></label>
+					<input type="text" id="loginusername" placeholder="Enter Username" name="user" required>
+
+					<label for="password"><b>Password</b></label>
+					<input type="password" id="loginpassword" placeholder="Enter Password" name="psw" required>
+					<p id="loginmessage"></p>
+
+					<button type="submit" class="btn">Login</button>
+					<button type="button" class="btn cancel" onclick="closeForm()">Close</button>
+                    <button type="button" class="btn"><a href="/public/pages/devreg.html">Register to become a developer here!</a></button>
+				</form>
+				</div>
+
+				<script>
+				function openForm() {
+				document.getElementById("myForm").style.display = "block";
+				}
+
+				function closeForm() {
+				document.getElementById("myForm").style.display = "none";
+				}
+				</script>
+            </div>
+            </div>
+        </nav>
+
+		<p><a href = "../../database/phpliteadmin.php">Admins and Devs only </a></p>
+
+        <p>if you're not an admin, you're committing a felony by being here. please leave...</p>
+
+        <div class="footer_container">
+		<footer>
+			<p>Copyright VEG 2026</p>
+			<p>Contact: <a href=mailto:infor@cr.vu.lt>infor@cr.vu.lt</a></p>
+    		<p><a href="#top" style="color:black">Back to top</a></p>
+		</footer>
+	</div>
+	<script src="/public/javascript/auth.js"></script>
+    </body>
+</html>

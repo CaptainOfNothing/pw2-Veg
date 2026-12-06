@@ -2,6 +2,7 @@ const express = require('express');
 const router = express.Router();
 const bcrypt = require('bcrypt');
 const db = require('../database/db');
+const path = require('path');
 
 function isAuthenticated(req, res, next) {
   if (req.session.userId)
@@ -12,23 +13,23 @@ function isAuthenticated(req, res, next) {
 router.post('/register', async (req, res) => {
   const { username, password } = req.body;
   if(!username || !password) {
-        return res.status(400).json('Username and password are required');
+        return res.status(400).json({ error: 'Username and password are required' });
     }
     if(!password || password.length < 8 || password.length > 72) {
-        return res.status(400).json('Password must be at least 8 characters long and no longer than 72 characters');
+        return res.status(400).json({ error: 'Password must be at least 8 characters long and no longer than 72 characters' });
     }
     try{
       const existUsername = db.prepare('SELECT UserID FROM User WHERE Username = ?').get(username);
       if(existUsername){
-        return res.status(400).json('Username already exists');
+        return res.status(400).json({ error: 'Username already exists' });
       }
     const hashedPassword = await bcrypt.hash(password, 12);
     const sql = 'INSERT INTO User (Username, Password, Role) VALUES (?, ?, ?)';
     db.prepare(sql).run(username, hashedPassword, 'dev');
-    res.status(201).json('Thank you for registering. An admin will review your account.');
+    res.status(201).json({ message: 'Thank you for registering. An admin will review your account.' });
   } catch (error) {
     console.error(error);
-    res.status(500).json('Error registering user');
+    res.status(500).json({ error: 'Error registering user' });
   }
 });
 
@@ -87,4 +88,14 @@ router.post('/logout', (req,res) => {
    });
 });
 
+router.get('/dashboard', (req, res) => {
+  if (!req.session.userId) {
+    return res.redirect('/index.html');
+  }
+  const page = req.session.role === 'admin' ? 'admin.html' : req.session.role === 'dev' ? 'dev.html' : null;
+  if (!page) {
+    return res.status(403).json({ error: 'Access denied' });
+  }
+  res.sendFile(path.join(__dirname, '..', 'private', 'pages', page));
+});
 module.exports = router;

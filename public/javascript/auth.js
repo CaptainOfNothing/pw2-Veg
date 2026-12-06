@@ -28,18 +28,28 @@ document.addEventListener("DOMContentLoaded", function () {
     });
 
     const logoutBtn = document.getElementById("Lbtn");
-    if (logoutBtn) {
+    const dashboardLink = document.getElementById("Link");
+    if (logoutBtn || dashboardLink) {
         fetch("/api/profile")
-            .then((res) => {
+            .then(async(res) => {
                 if(!res.ok) return;
+                const {user} = await res.json();
 
-                logoutBtn.textContent = "Logout";
-                logoutBtn.removeAttribute("onclick");
-                logoutBtn.addEventListener("click", async function () {
-                    await fetch("/api/logout", { method: "POST" });
-                    window.location.reload();
-                });
+                if(logoutBtn) {
+                    logoutBtn.textContent = "Logout";
+                    logoutBtn.removeAttribute("onclick");
+                    logoutBtn.addEventListener("click", async function () {
+                        await fetch("/api/logout", { method: "POST" });
+                        window.location.reload();
+                    });
+                }
+
+                if(dashboardLink && (user.Role === "admin" || user.Role === "dev")) {
+                    dashboardLink.textContent = user.Role === "admin" ? "Admin" : "Developer";
+                    dashboardLink.style.display = "";
+                }
             });
     }
+
 });
 
