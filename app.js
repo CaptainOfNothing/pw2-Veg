@@ -2,6 +2,7 @@ const express = require('express');
 const dotenv = require('dotenv');
 const session = require('express-session');
 const authRoutes = require('./routes/actions');
+const {rateLimit} = require('express-rate-limit');
 
 dotenv.config();
 
@@ -19,6 +20,14 @@ app.use(session({
     maxAge: 30*60*1000
   }
 }));
+const limiter = rateLimit({
+  windowMs: 5 * 60 * 1000,
+  max: 3,
+  standardHeaders: true,
+  legacyHeaders: false,
+  message: { error: 'Too many requests, please try again later.' }
+});
+app.use(['/login/verify', '/api/login'], limiter);
 
 app.use('/api', authRoutes);
 

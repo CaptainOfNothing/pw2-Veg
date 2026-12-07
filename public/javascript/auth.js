@@ -16,13 +16,46 @@ document.addEventListener("DOMContentLoaded", function () {
                 body: JSON.stringify({ username, password })
             });
             const data = await response.json();
+            const dialog = document.getElementById("2fa");
 
-            if (response.ok) {
-                window.location.reload();
-            } else if (message) {
+            if (response.ok && data.mfaRequired) {
+                if(typeof closeform === "function") closeform();
+                if(data.setup){
+                    const qrImage = document.getElementById("2faqrcode");
+                    qrImage.src = data.qr;
+                    document.getElementById("2fasetup").style.display = "";
+                }else{
+                    document.getElementById("2fasetup").style.display = "none";
+                }
+                dialog.showModal();
+                }else if(message){
                 message.textContent = data.error || "Login failed";
+                }
+        }catch (err) {
+            console.error(err);
+            if (message) message.textContent = 'Could not reach the server';
+        }
+    });
+
+    const verifyForm = document.getElementById("2faForm");
+    verifyForm.addEventListener("submit", async function (e) {
+        e.preventDefault();
+        const code = document.getElementById("2facode").value;
+        const message = document.getElementById("2famessage");
+        try{
+            const response = await fetch("/api/login/verify", {
+                method: "POST",
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ code })
+            });
+            const data = await response.json();
+            if (response.ok && data.authenticated) {
+                window.location.reload();
+            }else if(message){
+                message.textContent = data.error || "Invalid 2FA code";
             }
-        } catch (err) {
+        }catch (err) {
+            console.error(err);
             if (message) message.textContent = 'Could not reach the server';
         }
     });

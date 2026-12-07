@@ -3,6 +3,9 @@ const router = express.Router();
 const bcrypt = require('bcrypt');
 const db = require('../database/db');
 const path = require('path');
+const qrcode = require('qrcode');
+const {OTP} = require('otplib');
+const otp = new OTP();
 
 function isAuthenticated(req, res, next) {
   if (req.session.userId)
@@ -55,17 +58,57 @@ router.post('/login', async(req,res) => {
         return res.status(401).json({error: 'Account has been rejected'});
      }
 
-  req.session.regenerate((err) => {
+  req.session.regenerate(async(err) => {
     if (err) return res.status(500).json({ error: "session_error" });
-    req.session.userId = user.UserID;
-    req.session.role = user.Role;
+    req.session.pendingUserId = user.UserID;
+    
+    try{
+      if(user.mfaEnabled){
+        return req.session.save(() => res.json({ mfaRequired: true, setup: false }));
+      }
+      const secret = otp.generateSecret();
+      const uri = otp.generateURI({
+        issuer: 'PW2',
+        label: user.Username,
+        secret: secret
+      });
+      const qr = await qrcode.toDataURL(uri);
+      db.prepare('UPDATE User SET SecretKey = ? WHERE UserID = ?').run(secret, user.UserID);
+      req.session.pendingUserId = user.UserID;
+      req.session.save(() => res.json({ mfaRequired: true, setup: true, qr }));
+    } catch (error) {
+      console.error(error);
+      res.status(500).json({ error: "Login failed" });
+    }
+  });
+  });
 
-  req.session.save((saveErr) => {
-      if (saveErr) return res.status(500).json({ error: "session_error" });
-      res.json({ ok: true });
+  router.post('/login/verify', (req, res) => {
+    const pendingUserId = req.session.pendingUserId;
+    if (!pendingUserId) {
+      return res.status(400).json({ error: 'No pending login' });
+    }
+    const user = db.prepare('SELECT * FROM User WHERE UserID = ?').get(pendingUserId);
+    if (!user || !user.SecretKey) {
+      return res.status(400).json({ error: 'User or secret key not found' });
+    }
+    const code = String(req.body.code);
+    const isValid = otp.verify(code, user.SecretKey);
+    if (!isValid) {
+      return res.status(401).json({ error: 'Invalid code' });
+    }
+    if (!user.mfaEnabled) {
+      db.prepare('UPDATE User SET mfaEnabled = 1 WHERE UserID = ?').run(user.UserID);
+    }
+    
+    req.session.regenerate((err) => {
+      if (err) return res.status(500).json({ error: 'session_error' });
+      req.session.userId = user.UserID;
+      req.session.role = user.Role;
+      req.session.save(() => res.json({authenticated: true}));
     });
   });
-  });
+
 
 router.get('/profile', isAuthenticated, (req, res) => {
   const user = db
