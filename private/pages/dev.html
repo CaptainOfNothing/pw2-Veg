@@ -1,7 +1,6 @@
 <!DOCTYPE html>
 <html lang="en">
     <head>
-        <head>
         <meta charset="UTF-8">
         <title>Developer</title>
         <link rel="stylesheet" href="/public/stylesheets/style.css">
@@ -47,9 +46,60 @@
             </div>
         </nav>
 
-		<p><a href = "../../database/phpliteadmin.php">Admins and Devs only </a></p>
+		<?php
+		
+		//connects to database 
+		try {
+			$sqlite = new PDO('sqlite:' . dirname(__DIR__, 2) . '/database/OST_Database.db');
+			$sqlite->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
+		} catch(PDOException $e) {
+			die($e);
 
-        <p>if you're not an admin, you're committing a felony by being here. please leave...</p>
+		}
+			// gets the userID, then through id gets username
+			$devId = $_GET['req.session.userId'];
+			$devName = $sqlite->prepare('SELECT Username FROM Developer WHERE DeveloperId = $devId');
+			$devName->execute();
+			
+			// creating a dynamic view name based on the user logged in, checks if a view for that user exists
+			$devTrackViewName = $devName 	. 'TrackView';
+			$exist = $sqlite->prepare(SELECT \"$devTrackViewName\" FROM sqlite_schema WHERE type='table' AND name='{table_name}';);
+			
+			if(!exists){
+				$devView = $sqlite->prepare(' CREATE VIEW \"$devTrackViewName\" (Track, Game, Artist, Track Length, Release Year, Radio) AS Track.TrackTitle, Artist.Alias, Track.TrackLength, Track.ReleaseYear, Track.FilePath, FROM Track INNER JOIN Game ON Game.GameID = Track.GameTitle, INNER JOIN Artist ON Artist.ArtistID = Track.Artist');
+				$devView->execute();
+			} else {
+				$devView = $sqlite->prepare('SELECT * FROM \"$devTrackViewName\"');
+				$devView->execute();
+			}
+			
+			//gets data from the rows?
+			$result = $devView->fetchAll();
+		?>
+
+		<div class="tablecontainer">
+					<table>
+						<thead>
+							<tr>
+								<th>Track</th>
+								<th>Game</th>
+								<th>Artist</th>
+								<th>Track Length</th>
+								<th>Release Year</th>
+								<th>Radio</th>
+							</tr>
+						</thead>
+
+						<tbody>
+							<?php
+								foreach($result as $row)
+									print '<tr><td>'.$row['Track'].'</td><td>'.$row['Game'].'</td><td>'.$row['Artist'].'</td><td>'.$row['Track Length'].'</td><td>'.$row['Release Year'].'</td><td>'.$row['Radio'].'</td></tr>';
+							?>
+						</tbody>
+					</table>
+			</div>
+
+
 
         <div class="footer_container">
 		<footer>
