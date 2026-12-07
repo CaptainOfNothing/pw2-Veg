@@ -1,3 +1,5 @@
 <FilesMatch "\.(html|htm)$">
     SetHandler application/x-httpd-php
 </FilesMatch>
+
+ErrorDocument 404 /public/pages/redirect.html
