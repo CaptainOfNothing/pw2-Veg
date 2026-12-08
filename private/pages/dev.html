@@ -60,11 +60,11 @@
 			</form>
 		</dialog>
 
-		<?php
+		<!-- <?php
 		
 		//connects to database 
 		try {
-			$sqlite = new PDO('sqlite:' . dirname(__DIR__, 1) . '/database/OST_Database.db');
+			$sqlite = new PDO('sqlite:' . dirname(__DIR__, 2) . '/database/OST_Database.db');
 			$sqlite->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
 		} catch(PDOException $e) {
 			die($e);
@@ -89,7 +89,7 @@
 			
 			//gets data from the rows?
 			$result = $devView->fetchAll();
-		?>
+		?> -->
 
 		<div class="tablecontainer">
 					<table>
@@ -105,10 +105,25 @@
 						</thead>
 
 						<tbody>
-							<?php
-								foreach($result as $row)
-									print '<tr><td>'.$row['Track'].'</td><td>'.$row['Game'].'</td><td>'.$row['Artist'].'</td><td>'.$row['Track Length'].'</td><td>'.$row['Release Year'].'</td><td>'.$row['Radio'].'</td></tr>';
-							?>
+							<script>
+								fetch('/api/database')
+									.then(res => {
+									if (!res.ok) throw new Error('Not logged in or server error');
+									return res.json();
+									})
+									.then(rows => {
+									const table = document.getElementById('tracks');
+									const columns = ['Track', 'Game', 'Artist', 'Track Length', 'Release Year', 'Radio'];
+
+									for (const row of rows) {
+										const tr = table.insertRow();
+										for (const col of columns) {
+										tr.insertCell().textContent = row[col];
+										}
+									}
+									})
+									.catch(err => console.error(err));
+							</script>
 						</tbody>
 					</table>
 			</div>
