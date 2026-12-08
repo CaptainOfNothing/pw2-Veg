@@ -484,10 +484,51 @@ dialog {
   border: 5px solid #000000;
   border-radius: 20px;
   background-color: #ff5757;
+  font-family: badcomic;
 }
 
-.mfamessage {
+dialog p {
   color: black;
+}
+
+dialog button{
+  background-color: #000000;
+  border: none;
+  color: white;
+  padding: 16px 32px;
+  cursor: pointer;
+  border-radius: 8px;
+  font-family: badcomic;
+  font-size: clamp(1.25rem, 1.125vw, 1rem);
+  margin: 0;
+  width: 100%;
+  transition: 0.3s;
+  opacity: 0.8;
+}
+
+dialog button:hover{
+  opacity: 1;
+  transition: 0.3s;
+}
+
+dialog input {
+  width: 100%;
+  padding: 5px;
+  margin: 5px 0 22px 0;
+  border: none;
+  border-radius: 5px;
+  background: #f1f1f1;
+  font-size: clamp(1.25rem, 1.125vw, 1rem);
+  transition: 0.3s;
+}
+
+dialog input:hover {
+  background: #ddd;
+  transition: 0.3s;
+}
+
+dialog::backdrop {
+  backdrop-filter: blur(5px);
 }
 
 /*END OF 2FA CODE*/
