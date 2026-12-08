@@ -479,10 +479,15 @@ body {font-family: badcomic;}
 
 /*2FA CODE*/
 
-.mfa {
+dialog.mfa {
   font-size: 20px;
   border: 5px solid #000000;
   border-radius: 20px;
+  background-color: #ff5757;
+}
+
+.mfamessage {
+  color: black;
 }
 
 /*END OF 2FA CODE*/

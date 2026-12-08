@@ -45,6 +45,7 @@
             </div>
             </div>
         </nav>
+		
 		<dialog id="mfa">
 			<form id="mfaForm">
 				<div id="mfasetup" style="display:none">
@@ -63,7 +64,7 @@
 		
 		//connects to database 
 		try {
-			$sqlite = new PDO('sqlite:' . dirname(__DIR__, 2) . '/database/OST_Database.db');
+			$sqlite = new PDO('sqlite:' . dirname(__DIR__, 1) . '/database/OST_Database.db');
 			$sqlite->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
 		} catch(PDOException $e) {
 			die($e);
@@ -71,7 +72,7 @@
 		}
 			// gets the userID, then through id gets username
 			$devId = $_GET['req.session.userId'];
-			$devName = $sqlite->prepare('SELECT Username FROM User WHERE UserID LIKE \"$devId\"'); //bad bad bad
+			$devName = $sqlite->prepare('SELECT Username FROM User WHERE UserID LIKE \"$devId\"'); //bad bad bad?
 			$devName->execute();
 			
 			// creating a dynamic view name based on the user logged in, checks if a view for that user exists
