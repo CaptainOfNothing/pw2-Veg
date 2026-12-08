@@ -16,16 +16,16 @@ document.addEventListener("DOMContentLoaded", function () {
                 body: JSON.stringify({ username, password })
             });
             const data = await response.json();
-            const dialog = document.getElementById("2fa");
+            const dialog = document.getElementById("mfa");
 
             if (response.ok && data.mfaRequired) {
                 if(typeof closeform === "function") closeform();
                 if(data.setup){
-                    const qrImage = document.getElementById("2faqrcode");
+                    const qrImage = document.getElementById("mfaqrcode");
                     qrImage.src = data.qr;
-                    document.getElementById("2fasetup").style.display = "";
+                    document.getElementById("mfasetup").style.display = "";
                 }else{
-                    document.getElementById("2fasetup").style.display = "none";
+                    document.getElementById("mfasetup").style.display = "none";
                 }
                 dialog.showModal();
                 }else if(message){
@@ -37,11 +37,11 @@ document.addEventListener("DOMContentLoaded", function () {
         }
     });
 
-    const verifyForm = document.getElementById("2faForm");
+    const verifyForm = document.getElementById("mfaForm");
     verifyForm.addEventListener("submit", async function (e) {
         e.preventDefault();
-        const code = document.getElementById("2facode").value;
-        const message = document.getElementById("2famessage");
+        const code = document.getElementById("mfacode").value;
+        const message = document.getElementById("mfamessage");
         try{
             const response = await fetch("/api/login/verify", {
                 method: "POST",
@@ -52,7 +52,7 @@ document.addEventListener("DOMContentLoaded", function () {
             if (response.ok && data.authenticated) {
                 window.location.reload();
             }else if(message){
-                message.textContent = data.error || "Invalid 2FA code";
+                message.textContent = data.error || "Invalid MFA code";
             }
         }catch (err) {
             console.error(err);
