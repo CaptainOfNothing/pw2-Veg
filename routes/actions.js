@@ -93,7 +93,7 @@ router.post('/login', async(req,res) => {
       return res.status(400).json({ error: 'User or secret key not found' });
     }
     const code = String(req.body.code);
-    const isValid = otp.verify(code, user.SecretKey);
+    const isValid = otp.verify({token: code, secret: user.SecretKey});
     if (!isValid) {
       return res.status(401).json({ error: 'Invalid code' });
     }
