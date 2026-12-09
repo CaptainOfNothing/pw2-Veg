@@ -124,6 +124,34 @@
             </form>
         </div>
 
+		<script>
+			document.getElementById('AddingGameForm').addEventListener('submit', async (e) => {
+				console.log('Form submitted');
+				e.preventDefault();
+
+				const gameTitle = document.getElementById('GameTitle').value;
+				const TracksInOST = document.getElementById('TracksInOST').value;
+				const ReleaseDate = document.getElementById('ReleaseDate').value;
+				const DeveloperAlias = document.getElementById('DeveloperAlias').value;
+				const response = await fetch('/api/devGameForm', {
+					method: 'POST',
+					headers: {'Content-Type': 'application/json'},
+					body: JSON.stringify({GameTitle, TracksInOST, ReleaseDate, DeveloperAlias})
+
+					
+				});
+
+				
+				if (response.ok) {
+					alert('Game added successfully!');
+					document.getElementById('AddingGameForm').reset();
+				} else {
+					const errorData = await response.json();
+					alert('Error adding game: ' + errorData.error);
+				}
+		});
+		</script>
+
  		<div class="form-container">
             <h2>Adding a Track</h2>
             <form id="AddingTrackForm">

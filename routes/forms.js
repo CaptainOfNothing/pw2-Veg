@@ -23,4 +23,21 @@ router.get('/database', async (req, res) => {
 });
 
 
+router.post('/devGameForm', async (req, res) => {
+
+        const { GameTitle, TracksInOST, ReleaseDate, DeveloperAlias} = req.body;
+        const devId = await db.prepare('SELECT DevID FROM Developer WHERE Alias = ?').get(DeveloperAlias)?.DevID;
+
+
+        if(devId === undefined){
+            res.status(400).json({ error: 'Developer not found' });
+        } else {
+            const sql = 'INSERT INTO Game (GameTitle, TracksInOST, Developer, ReleaseDate) VALUES (?, ?, ?, ?)';
+            await db.prepare(sql).run(GameTitle, TracksInOST, devId, ReleaseDate);
+
+            res.json({ ok: true });
+        }
+      });
+
+
 module.exports = router;
