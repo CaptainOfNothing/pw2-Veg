@@ -83,7 +83,7 @@ router.post('/login', async(req,res) => {
   });
   });
 
-  router.post('/login/verify', (req, res) => {
+  router.post('/login/verify', async (req, res) => {
     const pendingUserId = req.session.pendingUserId;
     if (!pendingUserId) {
       return res.status(400).json({ error: 'No pending login' });
@@ -93,8 +93,8 @@ router.post('/login', async(req,res) => {
       return res.status(400).json({ error: 'User or secret key not found' });
     }
     const code = String(req.body.code);
-    const isValid = otp.verify({token: code, secret: user.SecretKey});
-    if (!isValid) {
+    const result = await otp.verify({token: code, secret: user.SecretKey});
+    if (!result.valid) {
       return res.status(401).json({ error: 'Invalid code' });
     }
     if (!user.mfaEnabled) {
