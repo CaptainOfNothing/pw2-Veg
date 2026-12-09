@@ -53,7 +53,7 @@
 					<img id="mfaqrcode" alt="QR Code">
 				</div>
 				<p>Enter the 6-digit code from your authenticator app</p>
-				<input type="number" id="mfacode" placeholder="Enter MFA code" maxlength="6" inputmode="numeric" required>
+				<input type="text" id="mfacode" placeholder="Enter MFA code" pattern="[0-9]{6}" maxlength="6" inputmode="numeric" required>
 				<button type="submit">Verify</button>
 				<p id="mfamessage"></p>
 
