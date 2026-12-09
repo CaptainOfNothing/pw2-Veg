@@ -31,6 +31,8 @@ app.use(['/login/verify', '/api/login'], limiter);
 
 app.use('/api', authRoutes);
 
+app.use('/api', require('./routes/forms'));
+
 app.use((req,res) => {
     res.status(404).json({error: 'Route not found'});
 });

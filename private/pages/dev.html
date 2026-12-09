@@ -104,15 +104,16 @@
 							</tr>
 						</thead>
 
-						<tbody>
-							<script>
+					</table>
+												<script>
 								fetch('/api/database')
-									.then(res => {
-									if (!res.ok) throw new Error('Not logged in or server error');
-									return res.json();
+									.then(async res => {
+										const data = await res.json();
+										if (!res.ok) throw new Error(res.status + ': ' + (data.error || 'request failed'));
+										return data;		
 									})
 									.then(rows => {
-									const table = document.getElementById('tracks');
+									const table = document.querySelector('table');
 									const columns = ['Track', 'Game', 'Artist', 'Track Length', 'Release Year', 'Radio'];
 
 									for (const row of rows) {
@@ -124,8 +125,6 @@
 									})
 									.catch(err => console.error(err));
 							</script>
-						</tbody>
-					</table>
 			</div>
 
 
