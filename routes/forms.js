@@ -4,13 +4,7 @@ const db = require('../database/db');
 const path = require('path');
 
 
-
 router.get('/database', async (req, res) => {
-
-try {
-    if (!req.session || !req.session.userId) {
-      return res.status(401).json({ error: 'Not logged in' });
-    }
 
     const rows = await db.prepare(`
       SELECT Track.TrackTitle  AS Track,
@@ -26,10 +20,6 @@ try {
     `).all(req.session.userId);
 
     res.json(rows);
-  } catch (err) {
-    console.error(err);
-    res.status(500).json({ error: err.message });
-  }
 });
 
 
