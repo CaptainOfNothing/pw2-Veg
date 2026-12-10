@@ -113,6 +113,7 @@ img {
   align-items: center;
   margin: 0 auto;
   flex-wrap: wrap;
+  margin-bottom: 20px;
 }
 
 /* Full-width input fields */
@@ -146,7 +147,7 @@ img {
   color: white;
   padding: 16px 32px;
   cursor: pointer;
-  border-radius: 8px;
+  border-radius: 30px;
   font-family: badcomic;
   font-size: 32px;
   margin: 0;
@@ -266,6 +267,7 @@ div.gallery-item div.desc {
   overflow-x:auto;
   margin-left: 30px;
   margin-right: 30px;
+  margin-top: 30px;
   border: 1px solid #ffffff;
 }
 
@@ -282,6 +284,7 @@ th {
   padding: 20px;
   background-color: #ff5757;
   color:#000000;
+  cursor: pointer;
 }
 
 td {
@@ -533,19 +536,42 @@ dialog::backdrop {
 
 /*END OF 2FA CODE*/
 
-/*DEV FROM TABS*/
+/*DEV FORM TABS*/
 
 .tab{
   margin-left: 2%;
 }
+
 .tab button {
   margin-top: 2%;
  
   padding: 14px 16px;
   transition: 0.3s;
 }
+
 .tabcontent {
   display: none;
+}
+
+.tablinks {
+  background-color: #ff5757;
+  border: none;
+  color: white;
+  padding: 16px 32px;
+  cursor: pointer;
+  border-radius: 8px;
+  font-family: badcomic;
+  font-size: 32px;
+  margin: 0;
+  transition: 0.3s;
+  margin-right: 20px;
+  margin-bottom: 30px;
+}
+
+.tablinks:hover {
+  background-color: #ffffff;
+  color: rgb(0, 0, 0);
+  transition: 0.3s;
 }
 
 /*END OF DEV FROM TABS CODE*/

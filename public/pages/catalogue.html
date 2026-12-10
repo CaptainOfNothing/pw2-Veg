@@ -8,6 +8,7 @@
         <meta name="author" content="VT">
 		<meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
 		<meta http-equiv="X-UA-Compatible" content="IE=9" />
+		<script src="/public/javascript/sort.js"></script>
     </head>
 
     <body>
@@ -77,15 +78,15 @@
 		?>
 
 		<div class="tablecontainer">
-			<table>
+			<table id="catalogue-table">
 				<thead>
 					<tr>
-						<th>Track</th>
-						<th>Game</th>
-						<th>Artist</th>
-						<th>Track Length</th>
-						<th>Release Year</th>
-						<th>Radio</th>
+						<th onclick="sortTable(0)">Track</th>
+						<th onclick="sortTable(1)">Game</th>
+						<th onclick="sortTable(2)">Artist</th>
+						<th onclick="sortTable(3)">Track Length</th>
+						<th onclick="sortTable(4)">Release Year</th>
+						<th onclick="sortTable(5)">Radio</th>
 					</tr>
 				</thead>
 
