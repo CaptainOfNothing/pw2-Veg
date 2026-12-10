@@ -22,22 +22,76 @@ router.get('/database', async (req, res) => {
     res.json(rows);
 });
 
+router.post('/devCreatorForm', async (req, res) => {
+        const { DeveloperAlias, ArtistAlias} = req.body;
+
+        const devId = await db.prepare('SELECT DevID FROM Developer WHERE Alias = ?').get(DeveloperAlias)?.DevID;
+        const artistId = await db.prepare('SELECT ArtistID FROM Artist WHERE Alias = ?').get(ArtistAlias)?.ArtistID;
+    
+        if(devId != undefined){
+            return res.status(400).json({ error: 'Developer already exists' });
+        } else if(DeveloperAlias != ""){
+            const sql = 'INSERT INTO Developer (Alias) VALUES (?)';
+            await db.prepare(sql).run(DeveloperAlias);
+
+            res.json({ ok: true });
+        }
+
+        if(artistId != undefined){
+            return res.status(400).json({ error: 'Artist already exists' });
+        } else if (ArtistAlias != "") {
+            const sql = 'INSERT INTO Artist (Alias) VALUES (?)';
+            await db.prepare(sql).run(ArtistAlias);
+
+            res.json({ ok: true });
+        }
+});
+
 
 router.post('/devGameForm', async (req, res) => {
-
         const { GameTitle, TracksInOST, ReleaseDate, DeveloperAlias} = req.body;
-        const devId = await db.prepare('SELECT DevID FROM Developer WHERE Alias = ?').get(DeveloperAlias)?.DevID;
 
+        const devId = await db.prepare('SELECT DevID FROM Developer WHERE Alias = ?').get(DeveloperAlias)?.DevID;
+        const gameId = await db.prepare('SELECT GameID FROM Game WHERE GameTitle = ?').get(GameTitle)?.GameID;   
 
         if(devId === undefined){
-            res.status(400).json({ error: 'Developer not found' });
+            return res.status(400).json({ error: 'Developer not found' });
+        } else if (gameId != undefined) {
+            return res.status(400).json({ error: 'Game already exists' });
         } else {
             const sql = 'INSERT INTO Game (GameTitle, TracksInOST, Developer, ReleaseDate) VALUES (?, ?, ?, ?)';
             await db.prepare(sql).run(GameTitle, TracksInOST, devId, ReleaseDate);
 
             res.json({ ok: true });
         }
-      });
+ });
+
+ router.post('/devTrackForm', async (req, res) => {
+    try {
+        const { TrackTitle, GameTitle, ArtistAlias, TrackLength, ReleaseYear} = req.body;
+
+        const artistId = await db.prepare('SELECT ArtistID FROM Artist WHERE Alias = ?').get(ArtistAlias)?.ArtistID;
+        const gameId = await db.prepare('SELECT GameID FROM Game WHERE GameTitle = ?').get(GameTitle)?.GameID;   
+        const FilePath = "Unavailable"; // temporary fix
+
+        if(artistId === undefined){
+            return res.status(400).json({ error: 'Artist not found' });
+        } else if (gameId === undefined) {
+            return res.status(400).json({ error: 'Game not found' });
+        } else {
+            const sql = 'INSERT INTO Track (TrackTitle, GameTitle, Artist, TrackLength, ReleaseYear, FilePath, UploadedBy) VALUES (?, ?, ?, ?, ?, ?, ?)';
+            await db.prepare(sql).run(TrackTitle, gameId, artistId, TrackLength, ReleaseYear, FilePath, req.session.userId);
+
+            res.json({ ok: true });
+        }
+
+        } catch (err) {
+        console.error('devTrackForm error:', err);
+        res.status(500).json({ error: err.message });
+    }
+ });
+
+ 
 
 
 module.exports = router;

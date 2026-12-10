@@ -72,7 +72,6 @@
 								<th>Radio</th>
 							</tr>
 						</thead>
-
 					</table>
 					<script>
 						fetch('/api/database')
@@ -97,48 +96,73 @@
 			</div>
 
 
-			<!--maybe not needed? havent decidedyet -->
-		<!-- <div class="form-container">
+			
+		<div class="form-container">
             <h2>Adding a Developer and Artist</h2>
-            <form id="AddingDeveloperForm">
-                <p><label for="DeveloperAlias">Developer Alias: </label>
-                <input type="text" id="DeveloperAlias" name="Developer Alias" placeholder="Enter developer alias here" required></p>
-                <p><label for="ArtistAlias">Artist Alias: </label>
-                <input type="text" id="ArtistAlias" name="Artist Alias" placeholder="Enter artist alias here" required></p>
+            <form id="AddingCreatorForm">
+                <p><label for="CreatorFormDeveloperAlias">Developer Alias: </label>
+                <input type="text" id="CreatorFormDeveloperAlias" name="Developer Alias" placeholder="Enter developer alias here"></p>
+                <p><label for="CreatorFormArtistAlias">Artist Alias: </label>
+                <input type="text" id="CreatorFormArtistAlias" name="Artist Alias" placeholder="Enter artist alias here"></p>
                 <input type="submit" value="Submit">
             </form>
-        </div> -->
+        </div> 
+
+		<script>
+			document.getElementById('AddingCreatorForm').addEventListener('submit', async (e) => {
+				console.log('Form submitted');
+				e.preventDefault();
+
+			
+				const DeveloperAlias = document.getElementById('CreatorFormDeveloperAlias').value;
+				const ArtistAlias = document.getElementById('CreatorFormArtistAlias').value;
+				const response = await fetch('/api/devCreatorForm', {
+					method: 'POST',
+					headers: {'Content-Type': 'application/json'},
+					body: JSON.stringify({DeveloperAlias, ArtistAlias})
+				});
+
+				
+				if (response.ok) {
+					alert('Creator(s) added successfully!');
+					document.getElementById('AddingCreatorForm').reset();
+				} else {
+					const errorData = await response.json();
+					alert('Error adding creator: ' + errorData.error);
+				}
+		});
+		</script>
+
 
 		<div class="form-container">
             <h2>Adding Your Game</h2>
             <form id="AddingGameForm">
-                <p><label for="GameTitle">Game Title: </label>
-                <input type="text" id="GameTitle" name="Game Title" placeholder="Enter game title here" required></p>
+                <p><label for="GameFormGameTitle">Game Title: </label>
+                <input type="text" id="GameFormGameTitle" name="Game Title" placeholder="Enter game title here" required></p>
 				<p><label for="TracksInOST">Tracks In OST: </label>
                 <input type="number" id="TracksInOST" name="Tracks In OST" placeholder="00" required></p>
 				<p><label for="ReleaseDate">Release Date: </label>
-                <input type="date" id="ReleaseDate" name="Release Date" placeholder="yyyy-mm-dd" required></p>
-                <p><label for="DeveloperAlias">Developer Alias: </label>
-                <input type="text" id="DeveloperAlias" name="Developer Alias" placeholder="Enter developer alias here" required></p>
+                <input type="date" id="ReleaseDate" name="Release Date" placeholder="yyyy-mm-dd" min:'1899-01-01' required></p> <script> ReleaseDate.max = new Date().toISOString().split("T")[0]; </script>
+                <p><label for="GameFormDeveloperAlias">Developer Alias: </label>
+                <input type="text" id="GameFormDeveloperAlias" name="Developer Alias" placeholder="Enter developer alias here" required></p>
                 <input type="submit" value="Submit">
             </form>
         </div>
 
+		
 		<script>
 			document.getElementById('AddingGameForm').addEventListener('submit', async (e) => {
 				console.log('Form submitted');
 				e.preventDefault();
 
-				const gameTitle = document.getElementById('GameTitle').value;
+				const GameTitle = document.getElementById('GameFormGameTitle').value;
 				const TracksInOST = document.getElementById('TracksInOST').value;
 				const ReleaseDate = document.getElementById('ReleaseDate').value;
-				const DeveloperAlias = document.getElementById('DeveloperAlias').value;
+				const DeveloperAlias = document.getElementById('GameFormDeveloperAlias').value;
 				const response = await fetch('/api/devGameForm', {
 					method: 'POST',
 					headers: {'Content-Type': 'application/json'},
 					body: JSON.stringify({GameTitle, TracksInOST, ReleaseDate, DeveloperAlias})
-
-					
 				});
 
 				
@@ -157,19 +181,48 @@
             <form id="AddingTrackForm">
                 <p><label for="TrackTitle">Track Title: </label>
                 <input type="text" id="TrackTitle" name="Track Title" placeholder="Enter track title here" required></p>
-                <p><label for="GameTitle">Game Title: </label>
-                <input type="text" id="GameTitle" name="Game Title" placeholder="Enter game title here" required></p>
-                <p><label for="ArtistAlias">Artist: </label>
-                <input type="text" id="ArtistAlias" name="Artist" placeholder="Enter artist here" required></p>
+                <p><label for="TrackFormGameTitle">Game Title: </label>
+                <input type="text" id="TrackFormGameTitle" name="Game Title" placeholder="Enter game title here" required></p>
+                <p><label for="TrackFormArtistAlias">Artist: </label>
+                <input type="text" id="TrackFormArtistAlias" name="Artist" placeholder="Enter artist here" required></p>
                 <p><label for="TrackLength">Track Length: </label>
                 <input type="number" id="TrackLength" name="Track Length" placeholder="000" required></p>
 				<p><label for="ReleaseYear">Release Year: </label>
-                <input type="number" id="ReleaseYear" name="Release Year" placeholder="2026" required></p>
-				<p><label for="TrackFile">Track File: </label>
-				<input type="file" id="TrackFile" name="Track file"  required></p>
+                <input type="number" id="ReleaseYear" name="Release Year" placeholder="2026" max='2026' required></p>
+				<!-- <p><label for="TrackFile">Track File: </label>
+				<input type="file" id="TrackFile" name="Track file" accept="audio/*"></p> -->
                 <input type="submit" value="Submit">
             </form>
         </div>
+		
+		<script>
+			document.getElementById('AddingTrackForm').addEventListener('submit', async (e) => {
+				console.log('Form submitted');
+				e.preventDefault();
+
+				const TrackTitle = document.getElementById('TrackTitle').value;
+				const GameTitle = document.getElementById('TrackFormGameTitle').value;
+				const ArtistAlias = document.getElementById('TrackFormArtistAlias').value;
+				const TrackLength = document.getElementById('TrackLength').value;
+				const ReleaseYear = document.getElementById('ReleaseYear').value;
+				
+				const response = await fetch('/api/devTrackForm', {
+					method: 'POST',
+					headers: {'Content-Type': 'application/json'},
+					body: JSON.stringify({TrackTitle, GameTitle, ArtistAlias, TrackLength, ReleaseYear})				
+				});
+
+				
+				if (response.ok) {
+					alert('Track added successfully!');
+					location.reload();
+				} else {
+					const errorData = await response.json();
+					alert('Error adding track: ' + errorData.error);
+				}
+			});
+		</script>
+
 
         <div class="footer_container">
 		<footer>
