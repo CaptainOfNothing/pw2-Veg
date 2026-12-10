@@ -532,3 +532,20 @@ dialog::backdrop {
 }
 
 /*END OF 2FA CODE*/
+
+/*DEV FROM TABS*/
+
+.tab{
+  margin-left: 2%;
+}
+.tab button {
+  margin-top: 2%;
+ 
+  padding: 14px 16px;
+  transition: 0.3s;
+}
+.tabcontent {
+  display: none;
+}
+
+/*END OF DEV FROM TABS CODE*/

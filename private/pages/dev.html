@@ -64,40 +64,68 @@
 					<table>
 						<thead>
 							<tr>
+								<th>Track ID</th>
 								<th>Track</th>
 								<th>Game</th>
 								<th>Artist</th>
-								<th>Track Length</th>
-								<th>Release Year</th>
+								<th>Developer</th>
 								<th>Radio</th>
 							</tr>
 						</thead>
 					</table>
+
 					<script>
 						fetch('/api/database')
-							.then(async res => {
-								const data = await res.json();
-								if (!res.ok) throw new Error(res.status + ': ' + (data.error || 'request failed'));
-								return data;		
-							})
-							.then(rows => {
-							const table = document.querySelector('table');
-							const columns = ['Track', 'Game', 'Artist', 'Track Length', 'Release Year', 'Radio'];
+						.then(async res => {
+							const data = await res.json();
+							if (!res.ok) throw new Error(res.status + ': ' + (data.error || 'request failed'));
+							return data;		
+						})
+						.then(rows => {
+						const table = document.querySelector('table');
+						const columns = ['Track ID','Track', 'Game', 'Artist', 'Developer', 'Radio'];
 
-							for (const row of rows) {
-								const tr = table.insertRow();
-								for (const col of columns) {
-								tr.insertCell().textContent = row[col];
-								}
+						for (const row of rows) {
+							const tr = table.insertRow();
+							for (const col of columns) {
+							tr.insertCell().textContent = row[col];
 							}
-							})
-							.catch(err => console.error(err));
+						}
+						})
+						.catch(err => console.error(err));
 					</script>
-			</div>
+
+		</div>
 
 
-			
-		<div class="form-container">
+		<div class="tab">
+			<button class="tablinks" onclick="openCRUD(event, 'Add')">Add</button>
+			<button class="tablinks" onclick="openCRUD(event, 'Update')">Edit</button>
+			<button class="tablinks" onclick="openCRUD(event, 'Delete')">Delete</button>
+		</div>
+
+		<script>
+			function openCRUD(evt, operation) {
+				var tabcontent, tablinks;
+
+				tabcontent = document.getElementsByClassName("tabcontent");
+				for (var i = 0; i < tabcontent.length; i++) {
+					tabcontent[i].style.display = "none";
+				}
+
+				tablinks = document.getElementsByClassName("tablinks");
+				for (var i = 0; i < tablinks.length; i++) {
+					tablinks[i].className = tablinks[i].className.replace(" active", "");
+				}
+
+				document.getElementById(operation).style.display = "block";
+				evt.currentTarget.className += " active";
+			}
+		</script>	
+
+
+		<div id="Add" class="tabcontent">
+		<div  class="form-container">
             <h2>Adding a Developer and Artist</h2>
             <form id="AddingCreatorForm">
                 <p><label for="CreatorFormDeveloperAlias">Developer Alias: </label>
@@ -106,14 +134,12 @@
                 <input type="text" id="CreatorFormArtistAlias" name="Artist Alias" placeholder="Enter artist alias here"></p>
                 <input type="submit" value="Submit">
             </form>
-        </div> 
 
-		<script>
-			document.getElementById('AddingCreatorForm').addEventListener('submit', async (e) => {
+			<script>
+				document.getElementById('AddingCreatorForm').addEventListener('submit', async (e) => {
 				console.log('Form submitted');
 				e.preventDefault();
 
-			
 				const DeveloperAlias = document.getElementById('CreatorFormDeveloperAlias').value;
 				const ArtistAlias = document.getElementById('CreatorFormArtistAlias').value;
 				const response = await fetch('/api/devCreatorForm', {
@@ -122,7 +148,7 @@
 					body: JSON.stringify({DeveloperAlias, ArtistAlias})
 				});
 
-				
+
 				if (response.ok) {
 					alert('Creator(s) added successfully!');
 					document.getElementById('AddingCreatorForm').reset();
@@ -130,28 +156,26 @@
 					const errorData = await response.json();
 					alert('Error adding creator: ' + errorData.error);
 				}
-		});
-		</script>
+				});
+			</script>
+        </div> 
 
-
-		<div class="form-container">
+		<div  class="form-container">
             <h2>Adding Your Game</h2>
             <form id="AddingGameForm">
                 <p><label for="GameFormGameTitle">Game Title: </label>
                 <input type="text" id="GameFormGameTitle" name="Game Title" placeholder="Enter game title here" required></p>
 				<p><label for="TracksInOST">Tracks In OST: </label>
-                <input type="number" id="TracksInOST" name="Tracks In OST" placeholder="00" required></p>
+                <input type="number" id="TracksInOST" name="Tracks In OST" placeholder="00" max="400" required></p>
 				<p><label for="ReleaseDate">Release Date: </label>
                 <input type="date" id="ReleaseDate" name="Release Date" placeholder="yyyy-mm-dd" min:'1899-01-01' required></p> <script> ReleaseDate.max = new Date().toISOString().split("T")[0]; </script>
                 <p><label for="GameFormDeveloperAlias">Developer Alias: </label>
                 <input type="text" id="GameFormDeveloperAlias" name="Developer Alias" placeholder="Enter developer alias here" required></p>
                 <input type="submit" value="Submit">
             </form>
-        </div>
 
-		
-		<script>
-			document.getElementById('AddingGameForm').addEventListener('submit', async (e) => {
+			<script>
+				document.getElementById('AddingGameForm').addEventListener('submit', async (e) => {
 				console.log('Form submitted');
 				e.preventDefault();
 
@@ -173,9 +197,12 @@
 					const errorData = await response.json();
 					alert('Error adding game: ' + errorData.error);
 				}
-		});
-		</script>
+				});
+			</script>
+        </div>
 
+		
+		
  		<div class="form-container">
             <h2>Adding a Track</h2>
             <form id="AddingTrackForm">
@@ -186,7 +213,7 @@
                 <p><label for="TrackFormArtistAlias">Artist: </label>
                 <input type="text" id="TrackFormArtistAlias" name="Artist" placeholder="Enter artist here" required></p>
                 <p><label for="TrackLength">Track Length: </label>
-                <input type="number" id="TrackLength" name="Track Length" placeholder="000" required></p>
+                <input type="number" id="TrackLength" name="Track Length" placeholder="000 seconds" max="1000" required></p>
 				<p><label for="ReleaseYear">Release Year: </label>
                 <input type="number" id="ReleaseYear" name="Release Year" placeholder="2026" max='2026' required></p>
 				<!-- <p><label for="TrackFile">Track File: </label>
@@ -197,32 +224,74 @@
 		
 		<script>
 			document.getElementById('AddingTrackForm').addEventListener('submit', async (e) => {
+			console.log('Form submitted');
+			e.preventDefault();
+
+			const TrackTitle = document.getElementById('TrackTitle').value;
+			const GameTitle = document.getElementById('TrackFormGameTitle').value;
+			const ArtistAlias = document.getElementById('TrackFormArtistAlias').value;
+			const TrackLength = document.getElementById('TrackLength').value;
+			const ReleaseYear = document.getElementById('ReleaseYear').value;
+			
+			const response = await fetch('/api/devTrackForm', {
+				method: 'POST',
+				headers: {'Content-Type': 'application/json'},
+				body: JSON.stringify({TrackTitle, GameTitle, ArtistAlias, TrackLength, ReleaseYear})				
+			});
+
+			
+			if (response.ok) {
+				alert('Track added successfully!');
+				location.reload();
+			} else {
+				const errorData = await response.json();
+				alert('Error adding track: ' + errorData.error);
+			}
+		});
+		</script>
+		</div>
+
+		
+		<div id="Update" class="tabcontent">
+
+		</div>
+
+		<div id="Delete" class="tabcontent">
+
+			<div  class="form-container">
+            <h2>Delete Track</h2>
+            <form id="DeletingTrackForm">
+                <p><label for="DelFormTrackID">Track ID: </label>
+                <input type="number" id="DelFormTrackID" name="Track ID" placeholder="012345"></p>
+                <input type="submit" value="Submit">
+            </form>
+
+			<script>
+				document.getElementById('DeletingTrackForm').addEventListener('submit', async (e) => {
 				console.log('Form submitted');
 				e.preventDefault();
 
-				const TrackTitle = document.getElementById('TrackTitle').value;
-				const GameTitle = document.getElementById('TrackFormGameTitle').value;
-				const ArtistAlias = document.getElementById('TrackFormArtistAlias').value;
-				const TrackLength = document.getElementById('TrackLength').value;
-				const ReleaseYear = document.getElementById('ReleaseYear').value;
-				
-				const response = await fetch('/api/devTrackForm', {
+				const TrackID = document.getElementById('DelFormTrackID').value;
+				const response = await fetch('/api/devDeletingTrackForm', {
 					method: 'POST',
 					headers: {'Content-Type': 'application/json'},
-					body: JSON.stringify({TrackTitle, GameTitle, ArtistAlias, TrackLength, ReleaseYear})				
+					body: JSON.stringify({TrackID})
 				});
 
-				
+
 				if (response.ok) {
-					alert('Track added successfully!');
-					location.reload();
+					alert('Track deleted successfully!');
+					document.getElementById('DeletingTrackForm').reset();
 				} else {
 					const errorData = await response.json();
-					alert('Error adding track: ' + errorData.error);
+					alert('Error deleting track: ' + errorData.error);
 				}
-			});
-		</script>
+				});
+			</script>
 
+        	</div> 
+
+		</div>
 
         <div class="footer_container">
 		<footer>

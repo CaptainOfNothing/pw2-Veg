@@ -7,15 +7,17 @@ const path = require('path');
 router.get('/database', async (req, res) => {
 
     const rows = await db.prepare(`
-      SELECT Track.TrackTitle  AS Track,
+      SELECT 
+             Track.TrackID     AS "Track ID",
+             Track.TrackTitle  AS Track,
              Game.GameTitle    AS Game,
              Artist.Alias      AS Artist,
-             Track.TrackLength AS "Track Length",
-             Track.ReleaseYear AS "Release Year",
-             Track.FilePath       AS Radio
+             Developer.Alias   AS Developer,
+             Track.FilePath    AS Radio
       FROM Track
-      INNER JOIN Game   ON Game.GameID     = Track.GameTitle
+      INNER JOIN Game ON Game.GameID = Track.GameTitle
       INNER JOIN Artist ON Artist.ArtistID = Track.Artist
+      INNER JOIN Developer ON Game.Developer = Developer.DevID
       WHERE Track.UploadedBy = ?
     `).all(req.session.userId);
 
@@ -91,7 +93,26 @@ router.post('/devGameForm', async (req, res) => {
     }
  });
 
- 
+ router.post('/devDeletingTrackForm', async (req, res) => {
+        const { TrackID} = req.body;
+
+        const uploadedID = await db.prepare('SELECT UploadedBy FROM Track WHERE TrackID = ?').get(TrackID)?.UploadedBy;
+        
+    
+        if(uploadedID != req.session.userId){
+            return res.status(400).json({ error: 'You cannot delete this track' });
+        } else {
+            const sql = 'DELETE FROM Track WHERE TrackID = ?';
+            await db.prepare(sql).run(TrackID);
+
+            res.json({ ok: true });
+        }
+});
+
+
+
+
+
 
 
 module.exports = router;
