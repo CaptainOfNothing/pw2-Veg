@@ -7,7 +7,7 @@ const {rateLimit} = require('express-rate-limit');
 dotenv.config();
 
 const app = express();
-app.set('trust proxy', 1);
+app.set('trust proxy', 2);
 app.use(express.json());
 app.use(session({
   secret: process.env.SESSION_SECRET,
