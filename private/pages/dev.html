@@ -326,7 +326,8 @@
 				document.getElementById('DeletingTrackForm').addEventListener('submit', async (e) => {
 					e.preventDefault();
 					document.getElementById('delconfirm').showModal();
-				
+				});
+
 				const confirmDialog = document.getElementById('delconfirm');
 				const requestCloseBtn = document.getElementById('delConfirmNo');
 				const confirmBtn = document.getElementById('delConfirmYes');
@@ -353,7 +354,7 @@
 					}
 				confirmDialog.close();
 				});				
-				});
+				
 			</script>
 
         	</div> 
