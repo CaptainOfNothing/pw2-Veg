@@ -86,10 +86,11 @@ router.post('/devGameForm', async (req, res) => {
         }
  });
 
-  router.post('/devEditingForm', async (req, res) => {
+ //this route is atrocious and I'm sorry to whoever has to read it.
+ router.post('/devEditingForm', async (req, res) => {
     try{
         const { TrackID, TrackTitle, GameTitle, ArtistAlias, TrackLength, ReleaseYear} = req.body;
-        let tempTrackTitle = null, tempGameId = null, tempArtistId = null, tempTrackLength = null, tempReleaseYear = null;
+        let tempTrackTitle, tempGameId, tempArtistId, tempTrackLength, tempReleaseYear;
 
 
         const prevTrackTitle = await db.prepare('SELECT TrackTitle FROM Track WHERE TrackID = ?').get(TrackID)?.TrackTitle;

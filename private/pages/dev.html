@@ -104,6 +104,7 @@
 			<button class="tablinks" onclick="openCRUD(event, 'Add')">Add</button>
 			<button class="tablinks" onclick="openCRUD(event, 'Update')">Edit</button>
 			<button class="tablinks" onclick="openCRUD(event, 'Delete')">Delete</button>
+			<button class="tablinks" onclick="openCRUD(event, 'Export')">Export</button>
 		</div>
 
 		<script>
@@ -304,7 +305,7 @@
 		</div>
 
 
-		<!-- add dialog box for confirmation -->
+
 		<div id="Delete" class="tabcontent">
 
 			<div  class="form-container">
@@ -315,30 +316,51 @@
                 <input type="submit" value="Submit">
             </form>
 
+			<dialog id="delconfirm">
+				<p>Are you sure you want to delete this track?</p>
+				<button type="button" id="delConfirmYes">Yes</button>
+				<button type="button" id="delConfirmNo">No</button>
+			</dialog>
+
 			<script>
 				document.getElementById('DeletingTrackForm').addEventListener('submit', async (e) => {
-				console.log('Form submitted');
-				e.preventDefault();
+					e.preventDefault();
+					document.getElementById('delconfirm').showModal();
+				
+				const confirmDialog = document.getElementById('delconfirm');
+				const requestCloseBtn = document.getElementById('delConfirmNo');
+				const confirmBtn = document.getElementById('delConfirmYes');
 
-				const TrackID = document.getElementById('DelFormTrackID').value;
-				const response = await fetch('/api/devDeletingTrackForm', {
-					method: 'POST',
-					headers: {'Content-Type': 'application/json'},
-					body: JSON.stringify({TrackID})
+				requestCloseBtn.addEventListener("click", (event) => {
+				event.preventDefault();
+				confirmDialog.requestClose("requestClose");
 				});
 
+				confirmBtn.addEventListener("click", async () => {
+					const TrackID = document.getElementById('DelFormTrackID').value;
+					const response =  await fetch('/api/devDeletingTrackForm', {
+						method: 'POST',
+						headers: {'Content-Type': 'application/json'},
+						body: JSON.stringify({TrackID})
+					});
 
-				if (response.ok) {
-					alert('Track deleted successfully!');
-					document.getElementById('DeletingTrackForm').reset();
-				} else {
-					const errorData = await response.json();
-					alert('Error deleting track: ' + errorData.error);
-				}
+ 					if (response.ok) {
+						alert('Track deleted successfully!');
+						location.reload();
+					} else {
+						const errorData = await response.json();
+						alert('Error deleting track: ' + errorData.error);
+					}
+				confirmDialog.close();
+				});				
 				});
 			</script>
 
         	</div> 
+
+		</div>
+
+		<div id="Export" class="tabcontent">
 
 		</div>
 
