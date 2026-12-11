@@ -208,16 +208,16 @@
  		<div class="form-container">
             <h2>Adding a Track</h2>
             <form id="AddingTrackForm">
-                <p><label for="TrackTitle">Track Title: </label>
-                <input type="text" id="TrackTitle" name="Track Title" placeholder="Enter track title here" required></p>
+                <p><label for="TrackFormTrackTitle">Track Title: </label>
+                <input type="text" id="TrackFormTrackTitle" name="Track Title" placeholder="Enter track title here" required></p>
                 <p><label for="TrackFormGameTitle">Game Title: </label>
                 <input type="text" id="TrackFormGameTitle" name="Game Title" placeholder="Enter game title here" required></p>
                 <p><label for="TrackFormArtistAlias">Artist: </label>
                 <input type="text" id="TrackFormArtistAlias" name="Artist" placeholder="Enter artist here" required></p>
-                <p><label for="TrackLength">Track Length: </label>
-                <input type="number" id="TrackLength" name="Track Length" placeholder="000 seconds" max="1000" required></p>
-				<p><label for="ReleaseYear">Release Year: </label>
-                <input type="number" id="ReleaseYear" name="Release Year" placeholder="2026" max='2026' required></p>
+                <p><label for="TrackFormTrackLength">Track Length: </label>
+                <input type="number" id="TrackFormTrackLength" name="Track Length" placeholder="000 seconds" max="1000" required></p>
+				<p><label for="TrackFormReleaseYear">Release Year: </label>
+                <input type="number" id="TrackFormReleaseYear" name="Release Year" placeholder="2026" max='2026' required></p>
 				<!-- <p><label for="TrackFile">Track File: </label>
 				<input type="file" id="TrackFile" name="Track file" accept="audio/*"></p> -->
                 <input type="submit" value="Submit">
@@ -229,11 +229,11 @@
 			console.log('Form submitted');
 			e.preventDefault();
 
-			const TrackTitle = document.getElementById('TrackTitle').value;
+			const TrackTitle = document.getElementById('TrackFormTrackTitle').value;
 			const GameTitle = document.getElementById('TrackFormGameTitle').value;
 			const ArtistAlias = document.getElementById('TrackFormArtistAlias').value;
-			const TrackLength = document.getElementById('TrackLength').value;
-			const ReleaseYear = document.getElementById('ReleaseYear').value;
+			const TrackLength = document.getElementById('TrackFormTrackLength').value;
+			const ReleaseYear = document.getElementById('TrackFormReleaseYear').value;
 			
 			const response = await fetch('/api/devTrackForm', {
 				method: 'POST',
@@ -255,9 +255,56 @@
 
 		
 		<div id="Update" class="tabcontent">
+		<div  class="form-container">
+            <h2>Editing a Track</h2>
+            <form id="EditingTrackForm">
+                <p><label for="EditFormTrackID">TrackID: </label>
+                <input type="number" id="EditFormTrackID" name="TrackForm" placeholder="012345" required></p>
+                <p><label for="EditFormTrackTitle">Track Title: </label>
+                <input type="text" id="EditFormTrackTitle" name="Track Title" placeholder="Enter track title here" required></p>
+                <p><label for="EditFormTrackFormGameTitle">Game Title: </label>
+                <input type="text" id="EditFormGameTitle" name="Game Title" placeholder="Enter game title here" required></p>
+                <p><label for="EditFormTrackFormArtistAlias">Artist: </label>
+                <input type="text" id="EditFormArtistAlias" name="Artist" placeholder="Enter artist here" required></p>
+                <p><label for="EditFormTrackLength">Track Length: </label>
+                <input type="number" id="EditFormTrackLength" name="Track Length" placeholder="000 seconds" max="1000" required></p>
+				<p><label for="EditFormReleaseYear">Release Year: </label>
+                <input type="number" id="EditFormReleaseYear" name="Release Year" placeholder="2026" max='2026' required></p>
+                <input type="submit" value="Submit">
+            </form>
 
+			<script>
+				document.getElementById('EditingTrackForm').addEventListener('submit', async (e) => {
+				console.log('Form submitted');
+				e.preventDefault();
+
+				const TrackID = document.getElementById('EditFormTrackID').value;
+				const TrackTitle = document.getElementById('EditFormTrackTitle').value;
+				const GameTitle = document.getElementById('EditFormGameTitle').value;
+				const ArtistAlias = document.getElementById('EditFormArtistAlias').value;
+				const TrackLength = document.getElementById('EditFormTrackLength').value;
+				const ReleaseYear = document.getElementById('EditFormReleaseYear').value;
+				const response = await fetch('/api/devEditingForm', {
+					method: 'POST',
+					headers: {'Content-Type': 'application/json'},
+					body: JSON.stringify({TrackID, TrackTitle, GameTitle, ArtistAlias, TrackLength, ReleaseYear})
+				});
+
+
+				if (response.ok) {
+					alert('Track edited successfully!');
+					location.reload();
+				} else {
+					const errorData = await response.json();
+					alert('Error editing track: ' + errorData.error);
+				}
+				});
+			</script>
+        </div> 
 		</div>
 
+
+		<!-- add dialog box for confirmation -->
 		<div id="Delete" class="tabcontent">
 
 			<div  class="form-container">

@@ -5,7 +5,6 @@ const path = require('path');
 
 
 router.get('/database', async (req, res) => {
-
     const rows = await db.prepare(`
       SELECT 
              Track.TrackID     AS "Track ID",
@@ -69,7 +68,6 @@ router.post('/devGameForm', async (req, res) => {
  });
 
  router.post('/devTrackForm', async (req, res) => {
-    try {
         const { TrackTitle, GameTitle, ArtistAlias, TrackLength, ReleaseYear} = req.body;
 
         const artistId = await db.prepare('SELECT ArtistID FROM Artist WHERE Alias = ?').get(ArtistAlias)?.ArtistID;
@@ -86,11 +84,61 @@ router.post('/devGameForm', async (req, res) => {
 
             res.json({ ok: true });
         }
+ });
 
-        } catch (err) {
-        console.error('devTrackForm error:', err);
-        res.status(500).json({ error: err.message });
-    }
+  router.post('/devEditingForm', async (req, res) => {
+    try{
+        const { TrackID, TrackTitle, GameTitle, ArtistAlias, TrackLength, ReleaseYear} = req.body;
+        let tempTrackTitle = null, tempGameId = null, tempArtistId = null, tempTrackLength = null, tempReleaseYear = null;
+
+
+        const prevTrackTitle = await db.prepare('SELECT TrackTitle FROM Track WHERE TrackID = ?').get(TrackID)?.TrackTitle;
+        const prevGameId = await db.prepare('SELECT GameTitle FROM Track WHERE TrackID = ?').get(TrackID)?.GameTitle;
+        const prevArtistId = await db.prepare('SELECT Artist FROM Track WHERE TrackID = ?').get(TrackID)?.Artist;
+        const prevTrackLength = await db.prepare('SELECT TrackLength FROM Track WHERE TrackID = ?').get(TrackID)?.TrackLength;
+        const prevReleaseYear = await db.prepare('SELECT ReleaseYear FROM Track WHERE TrackID = ?').get(TrackID)?.ReleaseYear;
+        
+        const newGameId = await db.prepare('SELECT GameID FROM Game WHERE GameTitle = ?').get(GameTitle)?.GameID;
+        const newArtistId = await db.prepare('SELECT ArtistID FROM Artist WHERE Alias = ?').get(ArtistAlias)?.ArtistID;
+       
+        const filePath = await db.prepare('SELECT FilePath FROM Track WHERE TrackID = ?').get(TrackID)?.FilePath;   
+        const uploadedID = await db.prepare('SELECT UploadedBy FROM Track WHERE TrackID = ?').get(TrackID)?.UploadedBy;
+
+        if (prevTrackTitle === undefined || filePath === undefined) {
+            return res.status(400).json({ error: 'Track not found' });
+        }else if(uploadedID != req.session.userId){
+            return res.status(400).json({ error: 'You cannot edit this track' });
+        } else if(prevArtistId === undefined || newArtistId === undefined) {
+            return res.status(400).json({ error: 'Artist not found' });
+        } else if (prevGameId === undefined || newGameId === undefined) {
+            return res.status(400).json({ error: 'Game not found' });
+        } else {
+
+            if(prevTrackTitle != TrackTitle ) tempTrackTitle = TrackTitle;
+            else tempTrackTitle = prevTrackTitle;
+
+            if(prevGameId != newGameId ) tempGameId = newGameId;
+            else tempGameId = prevGameId;
+            
+            if(prevArtistId != newArtistId ) tempArtistId = newArtistId;
+            else tempArtistId = prevArtistId;
+
+            if(prevTrackLength != TrackLength ) tempTrackLength = TrackLength;
+            else tempTrackLength = prevTrackLength;
+
+            if(prevReleaseYear != ReleaseYear ) tempReleaseYear = ReleaseYear;
+            else tempReleaseYear = prevReleaseYear;
+
+            const sql = 'UPDATE Track SET TrackTitle = ?, GameTitle = ?, Artist = ?, TrackLength = ?, ReleaseYear = ? WHERE rowid = ? AND UploadedBy = ?';
+            await db.prepare(sql).run(tempTrackTitle, tempGameId, tempArtistId, tempTrackLength, tempReleaseYear, TrackID, req.session.userId);
+
+            res.json({ ok: true });
+            
+        } 
+    } catch (err) {
+    console.error(err);
+    res.status(500).json({ error: err.message });
+  }
  });
 
  router.post('/devDeletingTrackForm', async (req, res) => {
@@ -108,11 +156,6 @@ router.post('/devGameForm', async (req, res) => {
             res.json({ ok: true });
         }
 });
-
-
-
-
-
 
 
 module.exports = router;
