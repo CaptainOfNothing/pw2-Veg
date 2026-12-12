@@ -111,6 +111,67 @@ img {
 
 /*END OF BASIC THINGS*/
 
+/*AUDIO CODE*/
+
+audio {
+  width: 400px;
+  max-width: 40rem;
+  height: 3rem;
+  margin-right: 10px;
+
+  &::-webkit-media-controls-enclosure {
+    background-color: oklch(68.5% 0.204 24.3);
+    border-radius: 2rem;
+    height: fit-content;
+  }
+
+  &::-webkit-media-controls-panel {
+    padding: 0.5rem;
+    height: fit-content;
+    text-decoration: none;
+  }
+
+  &::-webkit-media-controls-play-button,
+  &::-webkit-media-controls-mute-button {
+    border-radius: 1rem;
+    margin-inline-end: 0.5rem;
+  }
+
+  &::-webkit-media-controls-play-button {
+    background-color: #ffffff;
+  }
+
+  &::-webkit-media-controls-mute-button {
+    background-color: #ddd;
+    margin-left: 5px;
+  }
+
+  &::-webkit-media-controls-play-options {
+    background-color: #ff3b3b;
+  }
+
+  &::-webkit-media-controls-timeline {
+    background-color: oklch(68.5% 0.204 24.3);
+    border-radius: 0.5rem;
+    margin-inline-start: 1rem;
+  }
+
+  &::-webkit-media-controls-volume-slider {
+    background-color: oklch(68.5% 0.204 24.3);
+    border-radius: 0.5rem;
+    padding-inline: 0.5rem;
+    margin-inline-start: 0.5rem;
+  }
+
+  &::-webkit-media-controls-current-time-display,
+  &::-webkit-media-controls-time-remaining-display {
+    color: #000000;
+    text-shadow: unset !important;
+  }
+}
+
+/*END OF AUDIO CODE*/
+
 /*REGISTRATION FORM CODE*/
 
 .form-container{
