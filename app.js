@@ -43,7 +43,8 @@ app.use((err, req, res, next) => {
     return res.status(400).json({ error: 'Invalid JSON in request body' });
   }
 
-  res.status(500).json({ error: 'Something went wrong' });
+  //res.status(500).json({ error: 'Something went wrong' });
+  res.status(500).json({ error: err.message });
 });
 
 const PORT = process.env.PORT || 3001;

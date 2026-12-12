@@ -4,7 +4,7 @@ const db = require('../database/db');
 const path = require('path');
 const multer = require('multer');
 const crypto = require('crypto');
-const trackUploadDir = path.join(__dirname, 'database/tracks');
+const trackUploadDir = 'database/tracks';
 
 
 const trackStorage = multer.diskStorage({
@@ -15,6 +15,12 @@ const trackStorage = multer.diskStorage({
         cb(null, crypto.randomUUID() + ext);
     }
 });
+
+const upload = multer({
+    storage: trackStorage,
+    limits:{fileSize: 50*124*1024}
+
+})
 
 router.get('/database', async (req, res) => {
     const rows = await db.prepare(`
@@ -80,21 +86,21 @@ router.post('/devGameForm', async (req, res) => {
  });
 
 
- router.post('/devTrackForm', async (req, res) => {
+ router.post('/devTrackForm', upload.single('file'), async (req, res) => {
         const { TrackTitle, GameTitle, ArtistAlias, TrackLength, ReleaseYear} = req.body;
 
         const artistId = await db.prepare('SELECT ArtistID FROM Artist WHERE Alias = ?').get(ArtistAlias)?.ArtistID;
         const gameId = await db.prepare('SELECT GameID FROM Game WHERE GameTitle = ?').get(GameTitle)?.GameID;   
         
-        let FilePath;
+        let FilePath = "Unavailable";
         if(req.file) FilePath = req.file.path;
-        else FilePath = "Unavailable";
 
         if(artistId === undefined){
             return res.status(400).json({ error: 'Artist not found' });
         } else if (gameId === undefined) {
             return res.status(400).json({ error: 'Game not found' });
         } else {
+            console.log('req.file:', req.file, '| FilePath:', FilePath);
             const sql = 'INSERT INTO Track (TrackTitle, GameTitle, Artist, TrackLength, ReleaseYear, FilePath, UploadedBy) VALUES (?, ?, ?, ?, ?, ?, ?)';
             await db.prepare(sql).run(TrackTitle, gameId, artistId, TrackLength, ReleaseYear, FilePath, req.session.userId);
 
