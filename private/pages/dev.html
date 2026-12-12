@@ -63,7 +63,7 @@
 		<!-- add a 'you havent added any tracks yet' message when no tracks -->
 
 		<div class="tablecontainer">
-					<table style='td:empty::before {content: "No Data"}'>
+					<table>
 						<thead>
 							<tr>
 								<th>Track ID</th>
@@ -84,7 +84,16 @@
 							return data;		
 						})
 						.then(rows => {
+						
 						const table = document.querySelector('table');
+						
+						if(rows.length === 0){
+							const td = table.insertRow().insertCell();
+							td.colSpan = 6;
+							td.textContent = "Add tracks to see them here.";
+							return;
+						}
+												
 						const columns = ['Track ID','Track', 'Game', 'Artist', 'Developer', 'Radio'];
 
 						for (const row of rows) {
