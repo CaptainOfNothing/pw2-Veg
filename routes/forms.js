@@ -2,7 +2,19 @@ const express = require('express');
 const router = express.Router();
 const db = require('../database/db');
 const path = require('path');
+const multer = require('multer');
+const crypto = require('crypto');
+const trackUploadDir = path.join(__dirname, '../database/tracks');
 
+
+const trackStorage = multer.diskStorage({
+    destination: trackUploadDir,
+
+    filename: (req, file, cb) => {
+        const ext = path.extname(file.originalname);
+        cb(null, crypto.randomUUID() + ext);
+    }
+});
 
 router.get('/database', async (req, res) => {
     const rows = await db.prepare(`
@@ -67,12 +79,16 @@ router.post('/devGameForm', async (req, res) => {
         }
  });
 
+
  router.post('/devTrackForm', async (req, res) => {
         const { TrackTitle, GameTitle, ArtistAlias, TrackLength, ReleaseYear} = req.body;
 
         const artistId = await db.prepare('SELECT ArtistID FROM Artist WHERE Alias = ?').get(ArtistAlias)?.ArtistID;
         const gameId = await db.prepare('SELECT GameID FROM Game WHERE GameTitle = ?').get(GameTitle)?.GameID;   
-        const FilePath = "Unavailable"; // temporary fix
+        
+        let FilePath;
+        if(req.file) FilePath = req.file.path;
+        else FilePath = "Unavailable";
 
         if(artistId === undefined){
             return res.status(400).json({ error: 'Artist not found' });

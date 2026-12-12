@@ -207,7 +207,7 @@
 		
  		<div class="form-container">
             <h2>Adding a Track</h2>
-            <form id="AddingTrackForm">
+            <form id="AddingTrackForm" enctype="multipart/form-data" method="post">
                 <p><label for="TrackFormTrackTitle">Track Title: </label>
                 <input type="text" id="TrackFormTrackTitle" name="Track Title" placeholder="Enter track title here" required></p>
                 <p><label for="TrackFormGameTitle">Game Title: </label>
@@ -218,8 +218,8 @@
                 <input type="number" id="TrackFormTrackLength" name="Track Length" placeholder="000 seconds" max="1000" required></p>
 				<p><label for="TrackFormReleaseYear">Release Year: </label>
                 <input type="number" id="TrackFormReleaseYear" name="Release Year" placeholder="2026" max='2026' required></p>
-				<!-- <p><label for="TrackFile">Track File: </label>
-				<input type="file" id="TrackFile" name="Track file" accept="audio/*"></p> -->
+				<p><label for="TrackFile">Track File: </label>
+				<input type="file" id="TrackFile" name="Track file" accept="audio/*"></p>
                 <input type="submit" value="Submit">
             </form>
         </div>
@@ -229,19 +229,23 @@
 			console.log('Form submitted');
 			e.preventDefault();
 
-			const TrackTitle = document.getElementById('TrackFormTrackTitle').value;
-			const GameTitle = document.getElementById('TrackFormGameTitle').value;
-			const ArtistAlias = document.getElementById('TrackFormArtistAlias').value;
-			const TrackLength = document.getElementById('TrackFormTrackLength').value;
-			const ReleaseYear = document.getElementById('TrackFormReleaseYear').value;
+			const formData = new FormData();
+			formData.append('TrackTitle',  document.getElementById('TrackFormTrackTitle').value);
+			formData.append('GameTitle',   document.getElementById('TrackFormGameTitle').value);
+			formData.append('ArtistAlias', document.getElementById('TrackFormArtistAlias').value);
+			formData.append('TrackLength', document.getElementById('TrackFormTrackLength').value);
+			formData.append('ReleaseYear', document.getElementById('TrackFormReleaseYear').value);
 			
+			const TrackFile = document.getElementById('TrackFile').files[0];
+			if(TrackFile){
+				formData.append('file', TrackFile);
+			}
+
 			const response = await fetch('/api/devTrackForm', {
 				method: 'POST',
-				headers: {'Content-Type': 'application/json'},
-				body: JSON.stringify({TrackTitle, GameTitle, ArtistAlias, TrackLength, ReleaseYear})				
+				body: formData				
 			});
 
-			
 			if (response.ok) {
 				alert('Track added successfully!');
 				location.reload();
