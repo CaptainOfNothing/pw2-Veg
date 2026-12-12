@@ -94,8 +94,30 @@
 
 				<tbody>
 					<?php
+
+						const Radio = 'FilePath';
+						const filePathDir = '../../';
+
+						function convert($value) {
+    						return htmlspecialchars($value ?? '', ENT_COMPAT | ENT_SUBSTITUTE, 'UTF-8');
+						}
+
+						function encode_uri($str) {
+    						return implode('/', array_map('rawurlencode', explode('/', $str)));
+						}
+						
+						function cell($col, $value){
+							if ($col === Radio && $value !== null && $value !== '') {
+								if (preg_match('/\.(mp3|wav|ogg|mogg|aiff)$/i', $value)) {
+									$src = filePathDir . ltrim(encode_uri(str_replace('\\', '/', $value)), '/');
+									return '<audio controls preload="none" src="' . convert($src) . '"></audio>';
+								}
+							}
+							return convert($value);
+						}
+
 						foreach($result as $row)
-							print '<tr><td>'.$row['Track'].'</td><td>'.$row['Game'].'</td><td>'.$row['Artist'].'</td><td>'.$row['Track Length'].'</td><td>'.$row['Release Year'].'</td><td>'.$row['Radio'].'</td></tr>';
+							print '<tr><td>'.$row['Track'].'</td><td>'.$row['Game'].'</td><td>'.$row['Artist'].'</td><td>'.$row['Track Length'].'</td><td>'.$row['Release Year'].'</td><td>'.cell(Radio, $row['Radio']) .'</td></tr>';
 					?>
 				</tbody>
 			</table>

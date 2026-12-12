@@ -4,7 +4,7 @@ const db = require('../database/db');
 const path = require('path');
 const multer = require('multer');
 const crypto = require('crypto');
-const trackUploadDir = path.join(__dirname, '../database/tracks');
+const trackUploadDir = path.join(__dirname, 'database/tracks');
 
 
 const trackStorage = multer.diskStorage({
