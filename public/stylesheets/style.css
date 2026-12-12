@@ -118,6 +118,7 @@ audio {
   max-width: 40rem;
   height: 3rem;
   margin-right: 10px;
+  margin-top: 15px;
 
   &::-webkit-media-controls-enclosure {
     background-color: oklch(68.5% 0.204 24.3);
