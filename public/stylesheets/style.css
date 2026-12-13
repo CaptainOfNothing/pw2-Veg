@@ -193,7 +193,6 @@ audio {
 
 /* Full-width input fields */
 .form-container input[type=text], .form-container input[type=password], .form-container input[type=email]{
-  width: 50%;
   padding: 15px;
   margin: 5px 0 22px 0;
   border: none;
@@ -205,7 +204,6 @@ audio {
 }
 
 .form-container input[type=text]:hover, .form-container input[type=password]:hover, .form-container input[type=email]:hover{
-  width: 50%;
   padding: 15px;
   margin: 5px 0 22px 0;
   border: none;
@@ -217,7 +215,6 @@ audio {
 }
 
 .form-container input[type=number], input[type=date]{
-  width: 50%;
   padding: 15px;
   margin: 5px 0 22px 0;
   border: none;
@@ -229,7 +226,6 @@ audio {
 }
 
 .form-container input[type=text]:hover, input[type=password]:hover{
-  width: 50%;
   padding: 15px;
   margin: 5px 0 22px 0;
   border: none;
@@ -329,7 +325,7 @@ input::file-selector-button:hover{
 
 div.photo-gallery {
   display: flex;
-  justify-content: space-around;
+  justify-content: flex;
   overflow: auto;
   white-space: nowrap;
   margin-bottom: 20px;
@@ -424,19 +420,41 @@ tr:nth-child(even){background-color: #111111}
   }
   
   h2 {
-	font-size: 38px;
+	font-size: 30px;
   }
-  
-  body {
-	font-size: 33px;
+
+  table {
+    font-size: 20px;
   }
-  
-  strong {
-	font-size: 38px;
+
+  .form-container {
+    align-content: block;
+    margin: auto;
+    font-size: 20px;
+    padding: 20px;
+    margin-bottom: 10px;
   }
-  
-  form {
-	font-size: 33px;
+
+  .form-container label {
+    margin: 0;
+    text-align: left;
+    font-size: 20px;
+    width: 50%;
+    margin: 5px 0 22px 0;
+  }
+
+  .form-container input {
+    margin: 0;
+    font-size: 20px;
+    width: 100%;
+  }
+
+  .form-container p {
+    padding: 10px;
+    color: white;
+    font-size: clamp(1rem, 0.75vw, 0.5rem);
+    margin-left: 10px;
+    margin-right: 10px;
   }
 }
 
