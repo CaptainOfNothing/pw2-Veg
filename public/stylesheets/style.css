@@ -411,7 +411,9 @@ tr:nth-child(even){background-color: #111111}
 }
 
 .left img {
-  padding: 50px;
+  padding: 20px;
+  display: block;
+  margin: auto;
 }
 
 .right {
@@ -426,7 +428,6 @@ div.text-container{
   border-radius: 30px;
   display: inline-block;
   padding: 5px;
-  margin-left: 50px;
   margin-right: 50px;
 }
 
