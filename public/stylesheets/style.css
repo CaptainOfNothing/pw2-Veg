@@ -3,7 +3,7 @@
 body {
   background-color: #000000 !important;
   margin: 0;
-  font-family: badcomic;
+  font-family: manrope;
   word-wrap: break-word;
   font-size: clamp(1.5rem, 1.75vw, 2rem);
   line-height: 1.5;
@@ -12,7 +12,7 @@ body {
 
 h1 {
   color: #ffffff;
-  font-family: badcomic;
+  font-family: manrope;
   font-size: clamp(3.5rem, 3.75vw, 4rem) !important;
   padding: 10px !important;
   margin-top: 50px !important;
@@ -22,7 +22,7 @@ h1 {
 
 h2 {
   color: #ffffff;
-  font-family: badcomic;
+  font-family: manrope;
   font-size: clamp(2.5rem, 2vw, 1.5rem);
   padding: 10px;
   text-align: center;
@@ -30,7 +30,7 @@ h2 {
 
 h3 {
   color: #000000;
-  font-family: badcomic;
+  font-family: manrope;
   font-size: clamp(2.5rem, 2vw, 1.5rem);
   padding: 0px;
   text-align: center;
@@ -45,7 +45,7 @@ p {
 }
 
 footer {
-	font-family: badcomic;
+	font-family: manrope;
 	background: #ff5757;
 	text-align: center;
 	padding: 1px;
@@ -66,7 +66,7 @@ footer {
 }
 
 @font-face{
-	font-family: badcomic;
+	font-family: manrope;
 	src: url(../fonts/manrope-medium.otf);
 }
 
@@ -76,7 +76,7 @@ ul {
 
 .wrapper {
     text-align: center;
-    font-family: badcomic;
+    font-family: manrope;
 }
 
 a:link {
@@ -101,7 +101,7 @@ img {
   border: none;
   border-radius: 5px;
   background: #d7d7d7;
-  font-family: badcomic;
+  font-family: manrope;
   font-size: 20px;
   transition: 0.3s;
   padding: 16px 32px;
@@ -199,7 +199,7 @@ audio {
   border: none;
   border-radius: 5px;
   background: #f1f1f1;
-  font-family: badcomic;
+  font-family: manrope;
   font-size: 20px;
   transition: 0.3s;
 }
@@ -211,26 +211,71 @@ audio {
   border: none;
   border-radius: 5px;
   background: #d7d7d7;
-  font-family: badcomic;
+  font-family: manrope;
   font-size: 20px;
   transition: 0.3s;
 }
 
-.form-container input[type=submit] {
+.form-container input[type=number], input[type=date]{
+  width: 50%;
+  padding: 15px;
+  margin: 5px 0 22px 0;
+  border: none;
+  border-radius: 5px;
+  background: #f1f1f1;
+  font-family: manrope;
+  font-size: 20px;
+  transition: 0.3s;
+}
+
+.form-container input[type=text]:hover, input[type=password]:hover{
+  width: 50%;
+  padding: 15px;
+  margin: 5px 0 22px 0;
+  border: none;
+  border-radius: 5px;
+  background: #d7d7d7;
+  font-family: manrope;
+  font-size: 20px;
+  transition: 0.3s;
+}
+
+.form-container input[type=submit]{
   background-color: #ff5757;
   border: none;
   color: white;
   padding: 16px 32px;
   cursor: pointer;
   border-radius: 30px;
-  font-family: badcomic;
+  font-family: manrope;
   font-size: 32px;
   margin: 0;
   width: 100%;
   transition: 0.3s;
 }
 
-.form-container input[type=submit]:hover {
+.form-container input[type=submit]:hover{
+  background-color: #ffffff;
+  color: rgb(0, 0, 0);
+  transition: 0.3s;
+}
+
+input::file-selector-button{
+  background-color: #ff5757;
+  border: none;
+  color: white;
+  padding: 16px 16px;
+  cursor: pointer;
+  border-radius: 5px;
+  font-family: manrope;
+  font-size: 20px;
+  margin: 0;
+  width: 60%;
+  transition: 0.3s;
+  margin-right: 10px;
+}
+
+input::file-selector-button:hover{
   background-color: #ffffff;
   color: rgb(0, 0, 0);
   transition: 0.3s;
@@ -275,7 +320,7 @@ audio {
 .button {
 	padding: 5px;
   font-size: 30px;
-  font-family: badcomic;
+  font-family: manrope;
 }
 
 /*END OF MENU*/
@@ -454,7 +499,7 @@ div.text-container{
 
 /*LOGIN CODE from w3schools*/
 
-body {font-family: badcomic;}
+body {font-family: manrope;}
 * {box-sizing: border-box;}
 
 /* Button used to open the contact form - fixed at the bottom of the page */
@@ -463,7 +508,7 @@ body {font-family: badcomic;}
 	background: #000000;
 	padding: 10px;
 	border-radius: 10px;
-	font-family: badcomic;
+	font-family: manrope;
 	font-size: 30px;
 	color:#ffffff;
   transition: 0.3s;
@@ -491,14 +536,14 @@ body {font-family: badcomic;}
 }
 
 /* Full-width input fields */
-.form-container-login input[type=text], .form-container-login input[type=password] {
+.form-container-login input[type=text], .form-container-login input[type=password]{
   width: 100%;
   padding: 5px;
   margin: 5px 0 22px 0;
   border: none;
   border-radius: 5px;
   background: #f1f1f1;
-  font-family: badcomic;
+  font-family: manrope;
   font-size: 20px;
 }
 
@@ -506,7 +551,7 @@ body {font-family: badcomic;}
 .form-container-login input[type=text]:focus, .form-container-login input[type=password]:focus {
   background-color: #ddd;
   outline: none;
-  font-family: badcomic;
+  font-family: manrope;
   font-size: 20px;
 }
 
@@ -520,7 +565,7 @@ body {font-family: badcomic;}
   width: 100%;
   margin-bottom:10px;
   opacity: 0.8;
-  font-family: badcomic;
+  font-family: manrope;
   font-size: 20px;
   border-radius: 5px;
   transition: 0.3s;
@@ -529,7 +574,7 @@ body {font-family: badcomic;}
 /* Add a red background color to the cancel button */
 .form-container-login .cancel {
   background-color: #ff3b3b;
-  font-family: badcomic;
+  font-family: manrope;
   font-size: 20px;
   border-radius: 5px;
   transition: 0.3s;
@@ -563,7 +608,7 @@ dialog {
   border: 5px solid #000000;
   border-radius: 20px;
   background-color: #ff5757;
-  font-family: badcomic;
+  font-family: manrope;
 }
 
 dialog p {
@@ -577,7 +622,7 @@ dialog button{
   padding: 16px 32px;
   cursor: pointer;
   border-radius: 8px;
-  font-family: badcomic;
+  font-family: manrope;
   font-size: clamp(1.25rem, 1.125vw, 1rem);
   margin: 0;
   width: 100%;
@@ -636,7 +681,7 @@ dialog::backdrop {
   padding: 16px 32px;
   cursor: pointer;
   border-radius: 8px;
-  font-family: badcomic;
+  font-family: manrope;
   font-size: 32px;
   margin: 0;
   transition: 0.3s;
