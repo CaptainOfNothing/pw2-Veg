@@ -5,7 +5,7 @@ const path = require('path');
 const multer = require('multer');
 const crypto = require('crypto');
 const trackUploadDir = 'database/tracks';
-
+const fs = require('fs');
 
 const trackStorage = multer.diskStorage({
     destination: trackUploadDir,
@@ -18,7 +18,7 @@ const trackStorage = multer.diskStorage({
 
 const upload = multer({
     storage: trackStorage,
-    limits:{fileSize: 50*124*1024}
+    limits:{fileSize: 50*1024*1024}
 
 })
 
@@ -180,5 +180,33 @@ router.post('/devGameForm', async (req, res) => {
         }
 });
 
+ router.post('/devExportForm', async (req, res) => {
+       
+    const rows = await db.prepare(`
+      SELECT 
+             Track.TrackID,
+             Track.TrackTitle  AS Track,
+             Game.GameTitle    AS Game,
+             Artist.Alias      AS Artist,
+             Developer.Alias   AS Developer
+      FROM Track
+      INNER JOIN Game ON Game.GameID = Track.GameTitle
+      INNER JOIN Artist ON Artist.ArtistID = Track.Artist
+      INNER JOIN Developer ON Game.Developer = Developer.DevID
+      WHERE Track.UploadedBy = ?
+    `).all(req.session.userId);
+
+
+    let csvContent ='TrackID,Track,Game,Artist,Developer\n';
+    rows.forEach(record => {
+        csvContent += `${record.TrackID},${record.Track},${record.Game},${record.Artist},${record.Developer}\n`;
+    });
+
+    res.setHeader('Content-Type', 'text/csv');
+    res.setHeader('Content-Disposition', 'attachment; filename="tracks.csv"');
+
+    res.send(csvContent);
+
+});
 
 module.exports = router;
