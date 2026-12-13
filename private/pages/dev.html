@@ -115,7 +115,7 @@
 			<button class="tablinks" onclick="openCRUD(event, 'Add')">Add</button>
 			<button class="tablinks" onclick="openCRUD(event, 'Update')">Edit</button>
 			<button class="tablinks" onclick="openCRUD(event, 'Delete')">Delete</button>
-			<button class="tablinks" onclick="openCRUD(event, 'Export')">Export</button>
+			<button class="tablinks" onclick="ExportCSV(event)">Export</button>
 		</div>
 
 		<!-- Script for hiding content outside of the selected tab -->
@@ -380,12 +380,9 @@
 
 		</div>
 
-		<!-- Export tab content -->
+		<!-- Export script -->
 		<div id="Export" class="tabcontent">
 			
-			
-			<button onclick="ExportCSV(event)">Click here to export the table above into a .csv file</button>
-
 			<script>
 
 				async function ExportCSV(evt){
