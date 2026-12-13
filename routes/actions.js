@@ -135,11 +135,15 @@ router.get('/dashboard', (req, res) => {
   if (!req.session.userId) {
     return res.redirect('/index.html');
   }
-  const page = req.session.role === 'admin' ? 'admin.html' : req.session.role === 'dev' ? 'dev.html' : null;
-  if (!page) {
-    return res.status(403).json({ error: 'Access denied' });
+  if(req.session.role === 'admin')
+  {
+    return res.redirect('/database/phpliteadmin.php');
   }
-  res.sendFile(path.join(__dirname, '..', 'private', 'pages', page));
+  if(req.session.role === 'dev')
+  {
+    return res.sendFile(path.join(__dirname, '..', 'private', 'pages', 'dev.html'));
+  }
+  return res.status(403).json({ error: 'Access denied' });
 });
 module.exports = router;
 
