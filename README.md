@@ -9,6 +9,102 @@ There are a few limitations in our work:
     -	The developer role user can only update and delete track records.
     -	If an admin role user decides to upload a track into the website, they have to do so manually through the phpLiteAdmin tool.
 
+These set up instructions are intended for Linux devices, more specifically the Ubuntu distro. If you are on another OS, you will need to find an equivalent for most terminal commands.
+
+Apache2 server and PHP instructions:
+Since this project uses phpLiteAdmin (a no longer suported and deprecated tool) we will need an older version of PHP installed than what default Ubuntu repos come with. 
+
+To install the right version of PHP and Apache module run these commands:
+    sudo apt install software-properties-common
+    sudo add-apt-repository ppa:ondrej/php
+    sudo apt update
+    sudo apt install apache2 php7.4 libapache2-mod-php7.4 php7.4-sqlite3
+
+To make sure that the SQLite extensions installed, run:
+    php -m | grep -i sqlite
+
+It should output pdo_sqlite and sqlite3.
+
+Run php -v to make sure that the PHP version is 7.4.33 (or atleast 7.4), if you have multiple PHP versions installed, you can make Apache use 7.4 by running these commands:
+    sudo update-alternatives --set php /usr/bin/php7.4
+    sudo a2dismod php*.* // Enter the php version that Apache is using currently.
+    sudo a2enmod php7.4
+    sudo systemctl restart apache2
+
+Now youll need to change the file paths inside Apache's configuration files and phpLiteAdmin.php and update their permisions.
+Start with phpLiteAdmin.php. Find the project folder on your machine, go to database and open phpliteadmin.php. Inside find the variable $directory and change it to:
+    $directory = '/Path to folder/pw2-Veg/database';
+
+Some lines underneath you will see the database array declaration, inside it also change the filepath of the database file.
+    $databases = array(
+        array(
+            'path'=> '/Path to folder/pw2-Veg/database/OST_Database.db',
+            'name'=> 'OST_Database'
+        )
+    );
+
+If you want to, you can change the phpLiteAdmin's password by changing the value of the $password variable.
+
+Next run sudo nano /etc/apache2/apache2.conf and scroll down until you find these 3 blocks:
+<Directory / >
+    Options FollowSymLinks
+    AllowOverride None
+    Require all denied
+</Directory>
+
+<Directory /usr/share>
+    AllowOverride None
+    Require all granted
+</Directory>
+
+<Directory /var/www/>
+    Options Indexes FollowSymLinks
+    AllowOverride None
+    Require all granted
+</Directory>
+
+Underneath them add these 2 blocks with the full pw2-Veg folder file path, it should look something like this:
+<Directory /Path to folder/pw2-Veg>
+    Options Indexes FollowSymLinks
+    AllowOverride Filelnfo
+    Require all granted
+</Directory>
+
+<Directory /Path to folder/pw2-Veg/database>
+    Require all granted
+    <Fi1esMatch " \. (sqlite|sq1ite3|db|sql)$">
+        Require all denied
+    </Fi1esMatch>
+</Directory>
+
+Save with Ctrl+O then "Enter" and to exit "Ctrl+X"
+
+Also run sudo nano /etc/apache2/sites-available/000-default.conf and look for 'DocumentRoot', the line should look something like this:
+DocumentRoot /var/www/html
+
+Change it to:
+DocumentRoot /Path to folder/pw2-Veg
+
+Save with Ctrl+O then "Enter" and to exit "Ctrl+X"
+
+Apache needs to be able to read the project files so run:
+    sudo chgrp -R www-data /Path to folder/pw2-Veg
+    sudo chmod -R g+rX,o-rwx /Path to folder/pw2-Veg
+    sudo chown -R www-data:www-data /Path to folder/pw2-Veg/database
+
+Verify permissions with:
+    ls -l /Path to folder/pw2-Veg
+    sudo -u www-data ls /Path to folder/pw2-Veg
+
+The group column should be www-data and the second command should list the file without 'Permission denied'. Make sure that every parent folder allows others to enter it, you can check with:
+    namei -l /Path to folder/pw2-Veg
+
+Run the following commands:
+    sudo apache2ctl configtest
+    systemctl restart apache2
+
+apache2ctl configtest checks the syntax and if it outputs 'Syntax OK' means the syntax is valid.
+
 JavaScript instructions:
 The backend files ("app.js", "routes/actions.js") are done with Express and the browser script is in ("public/js/auth.js"). These files contain server setup, login with two-factor authentication, logout, role access. "database/db.js" is used to open the SQLite database and ".env" are secrets and settings.
     The project is based on Apache server, so first Apache must be set up.
