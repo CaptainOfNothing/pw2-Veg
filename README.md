@@ -14,11 +14,13 @@ The tools that were used for this project: HTML, CSS, JavaScript, SQLite, phpLit
 ## Main features, permission levels, limitations:
 Guest users can only browse and listen through the catalogue. If a developer wants to upload their own track, first they have to register or if they already have an account, login. After registering, an admin has to either approve the account or reject it. If the account was approved, the developer can login and unlock another page called "Developer", where he can add, edit or delete his own tracks. Admin has the control of the website through phpLiteAdmin. After logging in, admin unlocks their own page as well with a link to phpLiteAdmin, where they can edit and delete any table that exists on the database.
 
-There are a few limitations in our work: </br>
-    -	The developer role user can only update and delete track records. </br>
-    -	If an admin role user decides to upload a track into the website, they have to do so manually through the phpLiteAdmin tool. </br>
-    -   Developer form email input does not do anything. </br>
+There are a few limitations in our work: 
+```
+    -	The developer role user can only update and delete track records. 
+    -	If an admin role user decides to upload a track into the website, they have to do so manually through the phpLiteAdmin tool. 
+    -   Developer form email input does not do anything. 
     -   If a track that has a playable file is deleted from the database, the file must be removed from the server manually by an admin. 
+```
 
 ## Instalation & configuration instructions:
 
@@ -138,7 +140,7 @@ apache2ctl configtest checks the syntax and if it outputs 'Syntax OK' means the 
 ### JavaScript instructions:
 The backend files ("app.js", "routes/actions.js") are done with Express and the browser script is in ("public/js/auth.js"). These files contain server setup, login with two-factor authentication, logout, role access. "database/db.js" is used to open the SQLite database and ".env" are secrets and settings.</br>
 
-***The project is based on Apache server, so first Apache must be set up.* **
+**_The project is based on Apache server, so first Apache must be set up._**
 
 In the project folder, install the dependencies with `npm install`. </br>
 .env file is required so if its not there, create a file in the project root and in the .env file these lines:
