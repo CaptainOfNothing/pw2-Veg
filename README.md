@@ -19,7 +19,8 @@ There are a few limitations in our work:
     -	The developer role user can only update and delete track records. 
     -	If an admin role user decides to upload a track into the website, they have to do so manually through the phpLiteAdmin tool. 
     -   Developer form email input does not do anything. 
-    -   If a track that has a playable file is deleted from the database, the file must be removed from the server manually by an admin. 
+    -   If a track that has a playable file is deleted from the database, the file must be removed from the server manually by an admin.
+    -	In the Catalogue page the sorting of the Track Length column is bugged. 
 ```
 
 ## Instalation & configuration instructions:

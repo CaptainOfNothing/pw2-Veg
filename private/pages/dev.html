@@ -385,7 +385,6 @@
 		<div id="Export" class="tabcontent">
 			
 			<script>
-
 				async function ExportCSV(evt){
 
 				const response = await fetch('/api/devExportForm', {method: 'POST'});
@@ -404,9 +403,7 @@
 				document.body.appendChild(csvFile);
 				csvFile.click();
 				csvFile.remove();
-				URL.revokeObjectURL(url);
-
-				
+				URL.revokeObjectURL(url);		
 				};
 			</script>
        		

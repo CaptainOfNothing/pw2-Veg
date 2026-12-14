@@ -110,7 +110,6 @@ router.post('/devGameForm', async (req, res) => {
 
  //this route is atrocious and I'm sorry to whoever has to read it.
  router.post('/devEditingForm', async (req, res) => {
-    try{
         const { TrackID, TrackTitle, GameTitle, ArtistAlias, TrackLength, ReleaseYear} = req.body;
         let tempTrackTitle, tempGameId, tempArtistId, tempTrackLength, tempReleaseYear;
 
@@ -158,10 +157,6 @@ router.post('/devGameForm', async (req, res) => {
             res.json({ ok: true });
             
         } 
-    } catch (err) {
-    console.error(err);
-    res.status(500).json({ error: err.message });
-  }
  });
 
  router.post('/devDeletingTrackForm', async (req, res) => {
