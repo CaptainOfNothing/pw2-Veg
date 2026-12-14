@@ -20,14 +20,24 @@ app.use(session({
     maxAge: 30*60*1000
   }
 }));
-const limiter = rateLimit({
+const Loginlimiter = rateLimit({
   windowMs: 5 * 60 * 1000,
   max: 3,
+  skipSuccessfulRequests: true,
   standardHeaders: true,
   legacyHeaders: false,
   message: { error: 'Too many requests, please try again later.' }
 });
-app.use(['/login/verify', '/api/login'], limiter);
+const Verifylimiter = rateLimit({
+  windowMs: 5 * 60 * 1000,
+  max: 3,
+  skipSuccessfulRequests: true,
+  standardHeaders: true,
+  legacyHeaders: false,
+  message: { error: 'Too many requests, please try again later.' }
+});
+app.use('/api/login/verify', Verifylimiter);
+app.use('/api/login', Loginlimiter);
 
 app.use('/api', authRoutes);
 
