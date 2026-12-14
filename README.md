@@ -103,9 +103,14 @@ Underneath them add these 2 blocks with the full pw2-Veg folder file path, it sh
 Save with Ctrl+O then "Enter" and to exit "Ctrl+X"
 
 Also run 'sudo nano /etc/apache2/sites-available/000-default.conf' and look for 'DocumentRoot', the line should look something like this:
-`DocumentRoot /var/www/html`
+```
+DocumentRoot /var/www/html
+```
 
-Change it to: `DocumentRoot /Path to folder/pw2-Veg` </br>
+Change it to: 
+```
+DocumentRoot /Path to folder/pw2-Veg
+```
 Save with Ctrl+O then "Enter" and to exit "Ctrl+X"
 
 Apache needs to be able to read the project files so run:
@@ -133,7 +138,7 @@ apache2ctl configtest checks the syntax and if it outputs 'Syntax OK' means the 
 ### JavaScript instructions:
 The backend files ("app.js", "routes/actions.js") are done with Express and the browser script is in ("public/js/auth.js"). These files contain server setup, login with two-factor authentication, logout, role access. "database/db.js" is used to open the SQLite database and ".env" are secrets and settings.</br>
 
-**The project is based on Apache server, so first Apache must be set up.**
+***The project is based on Apache server, so first Apache must be set up.* **
 
 In the project folder, install the dependencies with `npm install`. </br>
 .env file is required so if its not there, create a file in the project root and in the .env file these lines:
